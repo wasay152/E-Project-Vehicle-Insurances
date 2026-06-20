@@ -1,0 +1,100 @@
+@model IEnumerable<PrimeVehicleInsurance.Models.Invoice>
+@{
+    ViewData["Title"] = "Billing - Admin Panel";
+    Layout = "_AdminLayout";
+    var totalUnpaid  = Model.Where(i => i.Status == "Unpaid").Sum(i => i.Amount);
+    var totalPaid    = Model.Where(i => i.Status == "Paid").Sum(i => i.Amount);
+    var totalOverdue = Model.Where(i => i.Status == "Overdue").Sum(i => i.Amount);
+}
+
+<div class="page-header-bar">
+    <div>
+        <h1 class="page-title"><i class="fa-solid fa-file-invoice-dollar"></i> Billing</h1>
+        <p class="page-subtitle">Manage invoices and track payments</p>
+    </div>
+    <a href="/Admin/AddInvoice" class="btn-gold">
+        <i class="fa-solid fa-plus"></i> New Invoice
+    </a>
+</div>
+
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:16px;margin-bottom:1.5rem;">
+    <div style="background:var(--bg-card);border:1px solid rgba(252,129,73,.3);border-radius:10px;padding:18px 20px;">
+        <div style="font-size:11px;color:var(--text-muted);margin-bottom:6px;">Unpaid</div>
+        <div style="font-size:1.4rem;font-weight:700;color:#fc8149;">PKR @totalUnpaid.ToString("N0")</div>
+    </div>
+    <div style="background:var(--bg-card);border:1px solid rgba(104,211,145,.3);border-radius:10px;padding:18px 20px;">
+        <div style="font-size:11px;color:var(--text-muted);margin-bottom:6px;">Paid</div>
+        <div style="font-size:1.4rem;font-weight:700;color:#68d391;">PKR @totalPaid.ToString("N0")</div>
+    </div>
+    <div style="background:var(--bg-card);border:1px solid rgba(231,76,60,.3);border-radius:10px;padding:18px 20px;">
+        <div style="font-size:11px;color:var(--text-muted);margin-bottom:6px;">Overdue</div>
+        <div style="font-size:1.4rem;font-weight:700;color:#e74c3c;">PKR @totalOverdue.ToString("N0")</div>
+    </div>
+</div>
+
+<div class="data-card">
+    @if (!Model.Any())
+    {
+        <div class="empty-state">
+            <i class="fa-solid fa-file-invoice" style="font-size:3rem;color:var(--text-muted);margin-bottom:1rem;"></i>
+            <p>No invoices found. <a href="/Admin/AddInvoice">Create the first invoice</a></p>
+        </div>
+    }
+    else
+    {
+        <div class="table-responsive">
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Invoice #</th>
+                        <th>Customer</th>
+                        <th>Policy</th>
+                        <th>Amount (PKR)</th>
+                        <th>Issued</th>
+                        <th>Due Date</th>
+                        <th>Paid Date</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var inv in Model)
+                    {
+                        var badgeStyle = inv.Status switch {
+                            "Paid"    => "background:#68d391;color:#000",
+                            "Unpaid"  => "background:#fc8149;color:#fff",
+                            "Overdue" => "background:#e74c3c;color:#fff",
+                            _         => "background:#888;color:#fff"
+                        };
+                        <tr @(inv.Status == "Overdue" ? "style=background:rgba(231,76,60,.05)" : "")>
+                            <td><strong>@inv.InvoiceNumber</strong></td>
+                            <td>@(inv.Customer?.FullName ?? "—")</td>
+                            <td>@(inv.Policy?.PolicyNumber ?? "—")</td>
+                            <td>@inv.Amount.ToString("N0")</td>
+                            <td>@inv.IssuedDate.ToString("dd MMM yyyy")</td>
+                            <td>@inv.DueDate.ToString("dd MMM yyyy")</td>
+                            <td>@(inv.PaidDate.HasValue ? inv.PaidDate.Value.ToString("dd MMM yyyy") : "—")</td>
+                            <td>
+                                <span style="padding:3px 10px;border-radius:999px;font-size:.78rem;@badgeStyle">
+                                    @inv.Status
+                                </span>
+                            </td>
+                            <td class="actions-cell">
+                                <a href="/Admin/EditInvoice/@inv.Id" class="btn-icon btn-edit" title="Edit">
+                                    <i class="fa-solid fa-pen-to-square"></i>
+                                </a>
+                                <form method="post" action="/Admin/DeleteInvoice/@inv.Id" style="display:inline"
+                                      onsubmit="return confirm('Delete invoice @inv.InvoiceNumber?')">
+                                    @Html.AntiForgeryToken()
+                                    <button type="submit" class="btn-icon btn-delete" title="Delete">
+                                        <i class="fa-solid fa-trash"></i>
+                                    </button>
+                                </form>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+</div>

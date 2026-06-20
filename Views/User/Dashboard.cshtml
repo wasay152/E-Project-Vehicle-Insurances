@@ -1,0 +1,240 @@
+@using PrimeVehicleInsurance.Models
+@{
+    Layout = null;
+    ViewData["Title"] = "My Dashboard";
+    var customer = ViewBag.Customer as Customer;
+    var policies = ViewBag.Policies as IEnumerable<Policy> ?? Enumerable.Empty<Policy>();
+    var vehicles = ViewBag.Vehicles as IEnumerable<Vehicle> ?? Enumerable.Empty<Vehicle>();
+    var claims   = ViewBag.Claims   as IEnumerable<Claim>   ?? Enumerable.Empty<Claim>();
+    int activePolicies = ViewBag.ActivePolicies ?? 0;
+    int totalVehicles  = ViewBag.TotalVehicles  ?? 0;
+    decimal totalPaid  = ViewBag.TotalPaid      ?? 0;
+    int openClaims     = ViewBag.OpenClaims     ?? 0;
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>My Dashboard – Prime Vehicle Insurance</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <style>
+        :root { --gold:#D4AF37; --gold-light:#f0d060; --dark:#0e0e0e; --dark-2:#161616; --dark-3:#1f1f1f; --text:#e8e8e8; --text-muted:#888; --border:rgba(212,175,55,.12); }
+        *{box-sizing:border-box;margin:0;padding:0;}
+        body{background:var(--dark);font-family:'Inter',system-ui,sans-serif;color:var(--text);min-height:100vh;}
+        .navbar{background:var(--dark-2);border-bottom:1px solid var(--border);padding:0 32px;height:60px;display:flex;align-items:center;justify-content:space-between;}
+        .brand{display:flex;align-items:center;gap:10px;}
+        .brand-icon{width:34px;height:34px;background:linear-gradient(135deg,var(--gold),var(--gold-light));border-radius:8px;display:flex;align-items:center;justify-content:center;}
+        .brand-icon i{color:var(--dark);font-size:15px;}
+        .brand-name{font-size:15px;font-weight:700;}
+        .brand-name span{color:var(--gold);}
+        .nav-right{display:flex;align-items:center;gap:12px;}
+        .user-badge{display:flex;align-items:center;gap:8px;background:var(--dark-3);border:1px solid var(--border);border-radius:20px;padding:5px 12px 5px 5px;}
+        .user-avatar{width:28px;height:28px;background:linear-gradient(135deg,var(--gold),var(--gold-light));border-radius:50%;display:flex;align-items:center;justify-content:center;}
+        .user-avatar i{color:var(--dark);font-size:12px;}
+        .user-name{font-size:13px;font-weight:600;}
+        .btn-logout{background:rgba(212,175,55,.1);border:1px solid rgba(212,175,55,.3);color:var(--gold);padding:6px 12px;border-radius:8px;font-size:12px;font-weight:600;cursor:pointer;text-decoration:none;display:flex;align-items:center;gap:5px;transition:background .2s;}
+        .btn-logout:hover{background:rgba(212,175,55,.2);}
+        .main{padding:32px;max-width:1100px;margin:0 auto;}
+        .welcome{background:linear-gradient(135deg,#1a1600,var(--dark-2));border:1px solid rgba(212,175,55,.2);border-radius:14px;padding:28px 32px;margin-bottom:28px;display:flex;align-items:center;gap:18px;}
+        .welcome-icon{width:56px;height:56px;background:linear-gradient(135deg,var(--gold),var(--gold-light));border-radius:14px;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+        .welcome-icon i{color:var(--dark);font-size:24px;}
+        .welcome h2{font-size:20px;font-weight:700;margin-bottom:4px;}
+        .welcome p{font-size:13px;color:var(--text-muted);}
+        .welcome span{color:var(--gold);}
+        .alert-no-customer{background:rgba(240,160,48,.08);border:1px solid rgba(240,160,48,.3);border-radius:12px;padding:18px 24px;margin-bottom:24px;display:flex;align-items:center;gap:14px;font-size:13px;color:#f0a030;}
+        .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-bottom:28px;}
+        .stat-card{background:var(--dark-2);border:1px solid var(--border);border-radius:12px;padding:22px;display:flex;align-items:center;gap:14px;transition:border-color .2s,transform .2s;}
+        .stat-card:hover{border-color:rgba(212,175,55,.3);transform:translateY(-2px);}
+        .stat-icon{width:46px;height:46px;border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;}
+        .ic-gold{background:rgba(212,175,55,.15);color:var(--gold);}
+        .ic-blue{background:rgba(99,179,237,.15);color:#63b3ed;}
+        .ic-green{background:rgba(104,211,145,.15);color:#68d391;}
+        .ic-red{background:rgba(252,129,73,.15);color:#fc8149;}
+        .stat-val{font-size:1.6rem;font-weight:700;}
+        .stat-lbl{font-size:11px;color:var(--text-muted);margin-top:2px;}
+        .section-title{font-size:15px;font-weight:700;margin-bottom:14px;display:flex;align-items:center;gap:8px;}
+        .section-title::after{content:'';flex:1;height:1px;background:rgba(255,255,255,.06);}
+        .card-box{background:var(--dark-2);border:1px solid var(--border);border-radius:12px;margin-bottom:24px;overflow:hidden;}
+        table{width:100%;border-collapse:collapse;font-size:13px;}
+        thead tr{border-bottom:1px solid rgba(255,255,255,.06);}
+        th{padding:12px 16px;text-align:left;font-size:11px;font-weight:600;color:var(--text-muted);text-transform:uppercase;letter-spacing:.8px;}
+        td{padding:12px 16px;border-bottom:1px solid rgba(255,255,255,.04);vertical-align:middle;}
+        tbody tr:last-child td{border-bottom:none;}
+        .badge{display:inline-block;padding:3px 10px;border-radius:999px;font-size:.75rem;font-weight:600;}
+        .badge-active{background:#68d391;color:#000;}
+        .badge-expired{background:#fc8149;color:#fff;}
+        .badge-cancelled{background:#888;color:#fff;}
+        .badge-pending{background:#f0a030;color:#000;}
+        .badge-review{background:#63b3ed;color:#000;}
+        .badge-approved{background:#68d391;color:#000;}
+        .badge-rejected{background:#fc8149;color:#fff;}
+        .badge-paid{background:var(--gold);color:#000;}
+        .empty-row td{text-align:center;padding:32px;color:var(--text-muted);}
+        .contact-strip{background:linear-gradient(135deg,#1a1600,var(--dark-2));border:1px solid rgba(212,175,55,.2);border-radius:12px;padding:24px 28px;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;}
+        .contact-strip p{color:var(--text-muted);font-size:13px;margin-top:4px;}
+        .btn-contact{background:linear-gradient(135deg,var(--gold),var(--gold-light));color:var(--dark);padding:10px 20px;border-radius:8px;font-weight:700;font-size:13px;text-decoration:none;display:inline-flex;align-items:center;gap:6px;}
+    </style>
+</head>
+<body>
+<nav class="navbar">
+    <div class="brand">
+        <div class="brand-icon"><i class="fa-solid fa-shield-halved"></i></div>
+        <div class="brand-name">Prime <span>Vehicle</span> Insurance</div>
+    </div>
+    <div class="nav-right">
+        <div class="user-badge">
+            <div class="user-avatar"><i class="fa-solid fa-user"></i></div>
+            <span class="user-name">@ViewBag.UserName</span>
+        </div>
+        <a href="/Auth/Logout" class="btn-logout">
+            <i class="fa-solid fa-right-from-bracket"></i> Logout
+        </a>
+    </div>
+</nav>
+
+<div class="main">
+    <div class="welcome">
+        <div class="welcome-icon"><i class="fa-solid fa-shield-halved"></i></div>
+        <div>
+            <h2>Welcome, <span>@ViewBag.UserName</span>!</h2>
+            <p>View your policies, vehicles, and claims below.</p>
+        </div>
+    </div>
+
+    @if (customer == null)
+    {
+        <div class="alert-no-customer">
+            <i class="fa-solid fa-triangle-exclamation" style="font-size:1.4rem;flex-shrink:0;"></i>
+            <div>
+                <strong>Account not linked</strong><br>
+                Your registered account is not linked to any customer record yet. Please contact the admin to match your CNIC.
+                <br><strong>Email:</strong> info@primevehicle.pk &nbsp;|&nbsp; <strong>Phone:</strong> +92 21 111 000 111
+            </div>
+        </div>
+    }
+
+    <div class="stats">
+        <div class="stat-card">
+            <div class="stat-icon ic-gold"><i class="fa-solid fa-file-shield"></i></div>
+            <div><div class="stat-val">@activePolicies</div><div class="stat-lbl">Active Policies</div></div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-icon ic-blue"><i class="fa-solid fa-car"></i></div>
+            <div><div class="stat-val">@totalVehicles</div><div class="stat-lbl">Registered Vehicles</div></div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-icon ic-green"><i class="fa-solid fa-money-bill-wave"></i></div>
+            <div><div class="stat-val">PKR @totalPaid.ToString("N0")</div><div class="stat-lbl">Total Paid</div></div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-icon ic-red"><i class="fa-solid fa-triangle-exclamation"></i></div>
+            <div><div class="stat-val">@openClaims</div><div class="stat-lbl">Open Claims</div></div>
+        </div>
+    </div>
+
+    <!-- Policies -->
+    <p class="section-title"><i class="fa-solid fa-file-shield" style="color:var(--gold)"></i> My Policies</p>
+    <div class="card-box">
+        <table>
+            <thead>
+                <tr><th>Policy #</th><th>Type</th><th>Vehicle</th><th>Start</th><th>End</th><th>Premium</th><th>Status</th></tr>
+            </thead>
+            <tbody>
+                @if (!policies.Any())
+                {
+                    <tr class="empty-row"><td colspan="7"><i class="fa-solid fa-file-shield"></i> No policies found</td></tr>
+                }
+                @foreach (var p in policies)
+                {
+                    var pBadge = p.Status == "Active" ? "badge-active" : p.Status == "Expired" ? "badge-expired" : "badge-cancelled";
+                    <tr>
+                        <td><strong>@p.PolicyNumber</strong></td>
+                        <td>@p.PolicyType</td>
+                        <td>—</td>
+                        <td>@p.StartDate.ToString("dd MMM yyyy")</td>
+                        <td>@p.EndDate.ToString("dd MMM yyyy")</td>
+                        <td>PKR @p.PremiumAmount.ToString("N0")</td>
+                        <td><span class="badge @pBadge">@p.Status</span></td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+
+    <!-- Vehicles -->
+    <p class="section-title"><i class="fa-solid fa-car" style="color:#63b3ed"></i> My Vehicles</p>
+    <div class="card-box">
+        <table>
+            <thead>
+                <tr><th>Make & Model</th><th>Year</th><th>Reg. No</th><th>Color</th><th>Type</th><th>Market Value</th></tr>
+            </thead>
+            <tbody>
+                @if (!vehicles.Any())
+                {
+                    <tr class="empty-row"><td colspan="6"><i class="fa-solid fa-car"></i> No vehicles found</td></tr>
+                }
+                @foreach (var v in vehicles)
+                {
+                    <tr>
+                        <td><strong>@v.Make @v.Model</strong></td>
+                        <td>@v.Year</td>
+                        <td>@v.RegistrationNo</td>
+                        <td>@v.Color</td>
+                        <td>@v.VehicleType</td>
+                        <td>PKR @v.MarketValue.ToString("N0")</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+
+    <!-- Recent Claims -->
+    <p class="section-title"><i class="fa-solid fa-car-burst" style="color:#fc8149"></i> Recent Claims</p>
+    <div class="card-box">
+        <table>
+            <thead>
+                <tr><th>Claim #</th><th>Policy</th><th>Type</th><th>Date</th><th>Claimed</th><th>Approved</th><th>Status</th></tr>
+            </thead>
+            <tbody>
+                @if (!claims.Any())
+                {
+                    <tr class="empty-row"><td colspan="7"><i class="fa-solid fa-car-burst"></i> No claims found</td></tr>
+                }
+                @foreach (var cl in claims)
+                {
+                    var clBadge = cl.Status switch {
+                        "Pending"      => "badge-pending",
+                        "Under Review" => "badge-review",
+                        "Approved"     => "badge-approved",
+                        "Rejected"     => "badge-rejected",
+                        "Paid"         => "badge-paid",
+                        _              => ""
+                    };
+                    <tr>
+                        <td><strong>@cl.ClaimNumber</strong></td>
+                        <td>@(cl.Policy?.PolicyNumber ?? "—")</td>
+                        <td>@cl.IncidentType</td>
+                        <td>@cl.IncidentDate.ToString("dd MMM yyyy")</td>
+                        <td>PKR @cl.ClaimedAmount.ToString("N0")</td>
+                        <td>@(cl.ApprovedAmount.HasValue ? "PKR " + cl.ApprovedAmount.Value.ToString("N0") : "—")</td>
+                        <td><span class="badge @clBadge">@cl.Status</span></td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+
+    <!-- Contact strip -->
+    <div class="contact-strip">
+        <div>
+            <strong>Need help?</strong>
+            <p>Contact us to submit a claim or resolve any issue with your policy.</p>
+        </div>
+        <a href="/Home/Contact" class="btn-contact">
+            <i class="fa-solid fa-headset"></i> Contact Support
+        </a>
+    </div>
+</div>
+</body>
+</html>

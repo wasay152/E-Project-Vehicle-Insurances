@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Prime Vehicle Admin</title>
+    <!-- FontAwesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <!-- Admin CSS -->
+    <link rel="stylesheet" href="~/css/admin-style.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/admin-components.css" asp-append-version="true" />
+    @await RenderSectionAsync("Styles", required: false)
+</head>
+<body>
+    <div class="app-wrapper">
+
+        <aside class="sidebar" id="sidebar">
+            <div class="brand">
+                <i class="fa-solid fa-shield-crown brand-logo" style="color: var(--color-accent-gold);"></i>
+                <div class="brand-text">
+                    <span class="brand-name">Prime Vehicle</span>
+                    <span class="brand-sub">Insurance Admin</span>
+                </div>
+            </div>
+            
+            <ul class="sidebar-menu">
+                <li class="menu-item active" data-page="dashboard">
+                    <a href="/Admin/Dashboard" class="menu-link">
+                        <i class="fa-solid fa-gauge-high"></i>
+                        <span>Dashboard</span>
+                    </a>
+                </li>
+                <li class="menu-item" data-page="customers">
+                    <a href="/Admin/Customers" class="menu-link">
+                        <i class="fa-solid fa-users-gear"></i>
+                        <span>Customers</span>
+                    </a>
+                </li>
+                <li class="menu-item" data-page="vehicles">
+                    <a href="/Admin/Vehicles" class="menu-link">
+                        <i class="fa-solid fa-car-side"></i>
+                        <span>Vehicles</span>
+                    </a>
+                </li>
+                <li class="menu-item" data-page="estimates">
+                    <a href="/Admin/Estimates" class="menu-link">
+                        <i class="fa-solid fa-calculator"></i>
+                        <span>Estimates</span>
+                    </a>
+                </li>
+                <li class="menu-item" data-page="policies">
+                    <a href="/Admin/Policies" class="menu-link">
+                        <i class="fa-solid fa-file-shield"></i>
+                        <span>Policies</span>
+                    </a>
+                </li>
+                <li class="menu-item" data-page="billing">
+                    <a href="/Admin/Billing" class="menu-link">
+                        <i class="fa-solid fa-file-invoice-dollar"></i>
+                        <span>Billing</span>
+                    </a>
+                </li>
+                <li class="menu-item" data-page="claims">
+                    <a href="/Admin/Claims" class="menu-link">
+                        <i class="fa-solid fa-car-burst"></i>
+                        <span>Claims</span>
+                    </a>
+                </li>
+                <li class="menu-item" data-page="expenses">
+                    <a href="/Admin/Expenses" class="menu-link">
+                        <i class="fa-solid fa-receipt"></i>
+                        <span>Expenses</span>
+                    </a>
+                </li>
+                <li class="menu-item" data-page="reports">
+                    <a href="/Admin/Reports" class="menu-link">
+                        <i class="fa-solid fa-chart-line"></i>
+                        <span>Reports</span>
+                    </a>
+                </li>
+                
+                <!-- Logout element -->
+                <li class="menu-item menu-item-logout" id="logout-btn">
+                    <a href="/Auth/Logout" class="menu-link menu-link-logout">
+                        <i class="fa-solid fa-right-from-bracket"></i>
+                        <span>Logout</span>
+                    </a>
+                </li>
+            </ul>
+        </aside>
+
+        <main class="main-content">
+            <header class="navbar">
+                <div class="nav-left">
+                    <i class="fa-solid fa-bars mobile-toggle" id="sidebar-toggle"></i>
+                    
+                    <!-- Breadcrumbs & Navigation Path -->
+                    <div class="breadcrumb-container">
+                        <ul class="breadcrumb" id="breadcrumb">
+                            <li class="breadcrumb-item"><a href="/Admin/Dashboard">Home</a></li>
+                            <li class="breadcrumb-separator"><i class="fa-solid fa-chevron-right"></i></li>
+                            <li class="breadcrumb-item active" id="breadcrumb-current">Dashboard</li>
+                        </ul>
+                        <span class="page-title-small" id="navbar-page-title">Management Dashboard</span>
+                    </div>
+                    
+                    <!-- Search Input -->
+                    <div class="nav-search">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                        <input type="text" id="global-search" placeholder="Quick search dashboard records...">
+                    </div>
+                </div>
+                
+                <div class="nav-right">
+                    <!-- Notifications Dropdown -->
+                    <div class="notifications-dropdown-container">
+                        <div class="notifications-trigger" id="notif-trigger" title="Notifications">
+                            <i class="fa-solid fa-bell"></i>
+                            <span class="badge" id="notif-count">0</span>
+                        </div>
+                        <div class="dropdown-panel" id="notif-panel">
+                            <div class="dropdown-header">
+                                <h4>Notifications</h4>
+                                <span class="badge-status status-active" id="notif-unread-lbl" style="font-size: 9px; cursor: pointer;">Mark all read</span>
+                            </div>
+                            <ul class="dropdown-list" id="notif-list">
+                                <!-- Loaded dynamically via app.js -->
+                            </ul>
+                            <div class="dropdown-footer">
+                                <a href="javascript:void(0)" id="clear-notifs">Clear All System Notifications</a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Profile Dropdown -->
+                    <div class="profile-dropdown-container">
+                        <div class="profile-trigger" id="profile-trigger">
+                            <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&q=80&w=150&h=150" alt="Admin Avatar" class="profile-avatar">
+                            <div class="profile-info">
+                                <span class="profile-name">Victoria Sterling</span>
+                                <span class="profile-role">Managing Director</span>
+                            </div>
+                            <i class="fa-solid fa-chevron-down"></i>
+                        </div>
+                        <div class="dropdown-panel" id="profile-panel" style="width: 220px;">
+                            <div class="dropdown-header" style="padding: 12px 16px;">
+                                <h4>User Actions</h4>
+                            </div>
+                            <ul class="dropdown-list">
+                                <li class="dropdown-item" style="padding: 10px 16px;">
+                                    <span class="dropdown-item-title"><i class="fa-solid fa-user-tie" style="color:var(--color-accent-gold); margin-right:8px;"></i> View Profile</span>
+                                </li>
+                                <li class="dropdown-item" style="padding: 10px 16px;">
+                                    <span class="dropdown-item-title"><i class="fa-solid fa-sliders" style="color:var(--color-accent-gold); margin-right:8px;"></i> System Settings</span>
+                                </li>
+                                <li class="dropdown-item" style="padding: 10px 16px; border-bottom: none;" id="profile-logout">
+                                    <a href="/Auth/Logout" style="text-decoration:none;display:block;">
+                                    <span class="dropdown-item-title" style="color: #ff4d5e;"><i class="fa-solid fa-right-from-bracket" style="margin-right:8px;"></i> Secure Log Out</span>
+                                    </a>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- PAGE CONTENT -->
+            @if (TempData["Success"] != null) {
+                <div class="alert-toast success-toast"><i class="fa-solid fa-circle-check"></i> @TempData["Success"]</div>
+            }
+            <div class="page-content" id="app-view">
+                @RenderBody()
+            </div>
+        </main>
+
+    </div><!-- /.app-wrapper -->
+
+    <!-- Admin JS -->
+    <script src="~/js/admin-data.js" asp-append-version="true"></script>
+    <script src="~/js/admin-pages.js" asp-append-version="true"></script>
+    <script src="~/js/admin-charts.js" asp-append-version="true"></script>
+    <script src="~/js/admin-app.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

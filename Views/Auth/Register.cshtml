@@ -1,0 +1,443 @@
+@{
+    Layout = null;
+    ViewData["Title"] = "Create Account";
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Create Account – Prime Vehicle Insurance</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <style>
+        :root {
+            --gold: #D4AF37;
+            --gold-light: #f0d060;
+            --dark: #0e0e0e;
+            --dark-2: #161616;
+            --dark-3: #1f1f1f;
+            --text: #e8e8e8;
+            --text-muted: #888;
+            --danger: #e05353;
+            --success: #4caf50;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            background: var(--dark);
+            font-family: 'Inter', system-ui, sans-serif;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            padding: 20px 0;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background:
+                radial-gradient(ellipse 600px 400px at 80% 20%, rgba(212,175,55,0.07) 0%, transparent 70%),
+                radial-gradient(ellipse 400px 500px at 20% 80%, rgba(212,175,55,0.05) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        body::after {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background-image:
+                linear-gradient(rgba(212,175,55,0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(212,175,55,0.03) 1px, transparent 1px);
+            background-size: 50px 50px;
+            pointer-events: none;
+        }
+
+        .auth-wrapper {
+            position: relative;
+            z-index: 1;
+            width: 100%;
+            max-width: 460px;
+            padding: 20px;
+        }
+
+        .auth-logo {
+            text-align: center;
+            margin-bottom: 28px;
+        }
+
+        .auth-logo .shield-icon {
+            width: 64px;
+            height: 64px;
+            background: linear-gradient(135deg, var(--gold), var(--gold-light));
+            border-radius: 16px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 12px;
+            box-shadow: 0 8px 32px rgba(212,175,55,0.3);
+        }
+
+        .auth-logo .shield-icon i { font-size: 28px; color: var(--dark); }
+
+        .auth-logo h1 { font-size: 20px; font-weight: 700; color: var(--text); }
+        .auth-logo p { font-size: 12px; color: var(--text-muted); margin-top: 4px; text-transform: uppercase; letter-spacing: 2px; }
+
+        .auth-card {
+            background: var(--dark-2);
+            border: 1px solid rgba(212,175,55,0.15);
+            border-radius: 20px;
+            padding: 36px 32px;
+            box-shadow: 0 24px 64px rgba(0,0,0,0.5);
+        }
+
+        .auth-card h2 { font-size: 22px; font-weight: 700; color: var(--text); margin-bottom: 6px; }
+        .auth-card .subtitle { font-size: 13px; color: var(--text-muted); margin-bottom: 28px; }
+
+        .alert {
+            padding: 12px 16px;
+            border-radius: 10px;
+            font-size: 13px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .alert-danger {
+            background: rgba(224,83,83,0.12);
+            border: 1px solid rgba(224,83,83,0.3);
+            color: #ff7f7f;
+        }
+
+        /* Two column row */
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+        }
+
+        .form-group { margin-bottom: 18px; }
+
+        .form-group label {
+            display: block;
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 8px;
+        }
+
+        .input-wrapper { position: relative; }
+
+        .input-wrapper i.input-icon {
+            position: absolute;
+            left: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-muted);
+            font-size: 14px;
+            pointer-events: none;
+            transition: color 0.2s;
+        }
+
+        .input-wrapper input {
+            width: 100%;
+            background: var(--dark-3);
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 10px;
+            padding: 12px 14px 12px 42px;
+            color: var(--text);
+            font-size: 14px;
+            outline: none;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+
+        .input-wrapper input::placeholder { color: #555; }
+
+        .input-wrapper input:focus {
+            border-color: var(--gold);
+            box-shadow: 0 0 0 3px rgba(212,175,55,0.12);
+        }
+
+        .input-wrapper:focus-within i.input-icon { color: var(--gold); }
+
+        /* Password strength bar */
+        .strength-bar {
+            margin-top: 8px;
+            height: 4px;
+            background: rgba(255,255,255,0.08);
+            border-radius: 2px;
+            overflow: hidden;
+        }
+
+        .strength-fill {
+            height: 100%;
+            width: 0%;
+            border-radius: 2px;
+            transition: width 0.3s, background 0.3s;
+        }
+
+        .strength-label {
+            font-size: 11px;
+            margin-top: 5px;
+            color: var(--text-muted);
+        }
+
+        .toggle-pw {
+            position: absolute;
+            right: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            cursor: pointer;
+            font-size: 14px;
+            padding: 0;
+            transition: color 0.2s;
+        }
+
+        .toggle-pw:hover { color: var(--gold); }
+
+        /* Match indicator */
+        .match-hint {
+            font-size: 11px;
+            margin-top: 5px;
+        }
+
+        .match-ok { color: #7ed67e; }
+        .match-no { color: #ff7f7f; }
+
+        .btn-register {
+            width: 100%;
+            padding: 13px;
+            background: linear-gradient(135deg, var(--gold), var(--gold-light));
+            color: var(--dark);
+            border: none;
+            border-radius: 10px;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            letter-spacing: 0.5px;
+            transition: transform 0.15s, box-shadow 0.15s;
+            margin-top: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .btn-register:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 8px 24px rgba(212,175,55,0.35);
+        }
+
+        .divider {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin: 22px 0;
+        }
+
+        .divider span { color: var(--text-muted); font-size: 12px; }
+        .divider::before, .divider::after { content: ''; flex: 1; height: 1px; background: rgba(255,255,255,0.07); }
+
+        .auth-footer { text-align: center; font-size: 13px; color: var(--text-muted); }
+        .auth-footer a { color: var(--gold); text-decoration: none; font-weight: 600; }
+        .auth-footer a:hover { text-decoration: underline; }
+
+        .back-link { text-align: center; margin-top: 20px; font-size: 12px; }
+        .back-link a { color: var(--text-muted); text-decoration: none; display: inline-flex; align-items: center; gap: 6px; transition: color 0.2s; }
+        .back-link a:hover { color: var(--gold); }
+    </style>
+</head>
+<body>
+    <div class="auth-wrapper">
+        <div class="auth-logo">
+            <div class="shield-icon">
+                <i class="fa-solid fa-shield-crown"></i>
+            </div>
+            <h1>Prime Vehicle Insurance</h1>
+            <p>User Portal</p>
+        </div>
+
+        <div class="auth-card">
+            <h2>Create Your Account</h2>
+            <p class="subtitle">Sign up to manage your vehicle insurance</p>
+
+            @if (!string.IsNullOrEmpty(ViewBag.Error as string))
+            {
+                <div class="alert alert-danger">
+                    <i class="fa-solid fa-circle-exclamation"></i>
+                    @ViewBag.Error
+                </div>
+            }
+
+            <form method="post" asp-controller="Auth" asp-action="Register" id="registerForm">
+                @Html.AntiForgeryToken()
+
+                <div class="form-group">
+                    <label for="fullName">Full Name</label>
+                    <div class="input-wrapper">
+                        <i class="fa-solid fa-user input-icon"></i>
+                        <input type="text" id="fullName" name="fullName" placeholder="Abdul Wassay" required autocomplete="name" />
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="cnic">CNIC</label>
+                        <div class="input-wrapper">
+                            <i class="fa-solid fa-id-card input-icon"></i>
+                            <input type="text" id="cnic" name="cnic" placeholder="42101-1234567-1" required maxlength="15" autocomplete="off" />
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="phone">Phone Number</label>
+                        <div class="input-wrapper">
+                            <i class="fa-solid fa-phone input-icon"></i>
+                            <input type="tel" id="phone" name="phone" placeholder="0300-1234567" required maxlength="20" autocomplete="tel" />
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <div class="input-wrapper">
+                        <i class="fa-solid fa-envelope input-icon"></i>
+                        <input type="email" id="email" name="email" placeholder="you@email.com" required autocomplete="email" />
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="password">Password</label>
+                        <div class="input-wrapper">
+                            <i class="fa-solid fa-lock input-icon"></i>
+                            <input type="password" id="password" name="password" placeholder="••••••••" required oninput="checkStrength(this.value); checkMatch()" />
+                            <button type="button" class="toggle-pw" onclick="togglePassword('password', this)">
+                                <i class="fa-solid fa-eye"></i>
+                            </button>
+                        </div>
+                        <div class="strength-bar"><div class="strength-fill" id="strengthFill"></div></div>
+                        <div class="strength-label" id="strengthLabel">Password daalen</div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="confirmPassword">Confirm Password</label>
+                        <div class="input-wrapper">
+                            <i class="fa-solid fa-lock input-icon"></i>
+                            <input type="password" id="confirmPassword" name="confirmPassword" placeholder="••••••••" required oninput="checkMatch()" />
+                            <button type="button" class="toggle-pw" onclick="togglePassword('confirmPassword', this)">
+                                <i class="fa-solid fa-eye"></i>
+                            </button>
+                        </div>
+                        <div class="match-hint" id="matchHint"></div>
+                    </div>
+                </div>
+
+                <div class="form-group" style="margin-bottom:10px;">
+                    <label style="display:flex;align-items:flex-start;gap:10px;cursor:pointer;text-transform:none;letter-spacing:0;font-size:12px;color:var(--text-muted);font-weight:400;">
+                        <input type="checkbox" id="terms" required style="margin-top:2px;accent-color:var(--gold);width:15px;height:15px;flex-shrink:0;" />
+                        I agree to Prime Vehicle Insurance's
+                        <a href="#" style="color:var(--gold);text-decoration:none;" onclick="return false;">Terms & Conditions</a>
+                        and
+                        <a href="#" style="color:var(--gold);text-decoration:none;" onclick="return false;">Privacy Policy</a>.
+                    </label>
+                </div>
+
+                <button type="submit" class="btn-register" id="submitBtn">
+                    <i class="fa-solid fa-user-plus"></i>
+                    Create Account
+                </button>
+            </form>
+
+            <div class="divider"><span>or</span></div>
+
+            <div class="auth-footer">
+                Already have an account?
+                <a href="/Auth/Login">Sign in</a>
+            </div>
+        </div>
+
+        <div class="back-link">
+            <a href="/">
+                <i class="fa-solid fa-arrow-left"></i>
+                Back to main website
+            </a>
+        </div>
+    </div>
+
+    <script>
+        function togglePassword(id, btn) {
+            const input = document.getElementById(id);
+            const icon = btn.querySelector('i');
+            if (input.type === 'password') {
+                input.type = 'text';
+                icon.className = 'fa-solid fa-eye-slash';
+            } else {
+                input.type = 'password';
+                icon.className = 'fa-solid fa-eye';
+            }
+        }
+
+        function checkStrength(val) {
+            const fill = document.getElementById('strengthFill');
+            const label = document.getElementById('strengthLabel');
+            let score = 0;
+            if (val.length >= 6) score++;
+            if (val.length >= 10) score++;
+            if (/[A-Z]/.test(val)) score++;
+            if (/[0-9]/.test(val)) score++;
+            if (/[^A-Za-z0-9]/.test(val)) score++;
+
+            const levels = [
+                { pct: '0%',   color: 'transparent', text: 'Enter a password' },
+                { pct: '25%',  color: '#e05353',      text: 'Very Weak' },
+                { pct: '50%',  color: '#f0a030',      text: 'Weak' },
+                { pct: '75%',  color: '#d4af37',      text: 'Fair' },
+                { pct: '90%',  color: '#90c040',      text: 'Good' },
+                { pct: '100%', color: '#4caf50',      text: 'Strong' },
+            ];
+
+            const lvl = levels[Math.min(score, 5)];
+            fill.style.width = lvl.pct;
+            fill.style.background = lvl.color;
+            label.textContent = lvl.text;
+            label.style.color = lvl.color;
+        }
+
+        function checkMatch() {
+            const pw = document.getElementById('password').value;
+            const cpw = document.getElementById('confirmPassword').value;
+            const hint = document.getElementById('matchHint');
+            const btn = document.getElementById('submitBtn');
+            if (!cpw) { hint.textContent = ''; btn.disabled = false; return; }
+            if (pw === cpw) {
+                hint.textContent = '✓ Passwords match';
+                hint.className = 'match-hint match-ok';
+                btn.disabled = false;
+            } else {
+                hint.textContent = '✗ Passwords do not match';
+                hint.className = 'match-hint match-no';
+                btn.disabled = true;
+            }
+        }
+
+        document.getElementById('registerForm').addEventListener('submit', function(e) {
+            const pw = document.getElementById('password').value;
+            const cpw = document.getElementById('confirmPassword').value;
+            if (pw !== cpw) {
+                e.preventDefault();
+                document.getElementById('matchHint').textContent = '✗ Passwords do not match';
+                document.getElementById('matchHint').className = 'match-hint match-no';
+            }
+        });
+    </script>
+</body>
+</html>

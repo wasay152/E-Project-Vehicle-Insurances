@@ -1,0 +1,112 @@
+@model PrimeVehicleInsurance.Models.Vehicle
+@{
+    ViewData["Title"] = "Edit Vehicle - Admin Panel";
+    Layout = "_AdminLayout";
+    var customers = ViewBag.Customers as IEnumerable<PrimeVehicleInsurance.Models.Customer>;
+}
+
+<div class="page-header-bar">
+    <div>
+        <h1 class="page-title"><i class="fa-solid fa-car-on"></i> Edit Vehicle</h1>
+        <p class="page-subtitle">Update vehicle information</p>
+    </div>
+    <a href="/Admin/Vehicles" class="btn-outline">
+        <i class="fa-solid fa-arrow-left"></i> Back to Vehicles
+    </a>
+</div>
+
+<div class="form-card">
+    <form asp-action="EditVehicle" asp-controller="Admin" method="post">
+        @Html.AntiForgeryToken()
+        <input asp-for="Id" type="hidden" />
+        <input asp-for="CreatedAt" type="hidden" />
+
+        <div class="form-grid">
+            <div class="form-group">
+                <label asp-for="CustomerId">Customer (Owner) <span class="required">*</span></label>
+                <select asp-for="CustomerId" class="form-control">
+                    <option value="">-- Select Customer --</option>
+                    @if (customers != null)
+                    {
+                        @foreach (var c in customers)
+                        {
+                            <option value="@c.Id">@c.FullName — @c.CNIC</option>
+                        }
+                    }
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="VehicleType">Vehicle Type</label>
+                <select asp-for="VehicleType" class="form-control">
+                    <option>Car</option>
+                    <option>Motorcycle</option>
+                    <option>Truck</option>
+                    <option>Bus</option>
+                    <option>Van</option>
+                    <option>Rickshaw</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="Make">Make <span class="required">*</span></label>
+                <select asp-for="Make" class="form-control">
+                    <option value="">-- Select Make --</option>
+                    <option>Toyota</option>
+                    <option>Honda</option>
+                    <option>Suzuki</option>
+                    <option>Hyundai</option>
+                    <option>KIA</option>
+                    <option>Changan</option>
+                    <option>MG</option>
+                    <option>Daihatsu</option>
+                    <option>Mitsubishi</option>
+                    <option>Nissan</option>
+                    <option>Other</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="Model">Model <span class="required">*</span></label>
+                <input asp-for="Model" class="form-control" />
+            </div>
+
+            <div class="form-group">
+                <label asp-for="Year">Year <span class="required">*</span></label>
+                <input asp-for="Year" type="number" class="form-control" min="1990" max="2026" />
+            </div>
+
+            <div class="form-group">
+                <label asp-for="Color">Color</label>
+                <input asp-for="Color" class="form-control" />
+            </div>
+
+            <div class="form-group">
+                <label asp-for="RegistrationNo">Registration No <span class="required">*</span></label>
+                <input asp-for="RegistrationNo" class="form-control" />
+            </div>
+
+            <div class="form-group">
+                <label asp-for="MarketValue">Market Value (PKR)</label>
+                <input asp-for="MarketValue" type="number" class="form-control" />
+            </div>
+
+            <div class="form-group">
+                <label asp-for="EngineNo">Engine No</label>
+                <input asp-for="EngineNo" class="form-control" />
+            </div>
+
+            <div class="form-group">
+                <label asp-for="ChassisNo">Chassis No</label>
+                <input asp-for="ChassisNo" class="form-control" />
+            </div>
+        </div>
+
+        <div class="form-actions">
+            <a href="/Admin/Vehicles" class="btn-outline">Cancel</a>
+            <button type="submit" class="btn-gold">
+                <i class="fa-solid fa-floppy-disk"></i> Update Vehicle
+            </button>
+        </div>
+    </form>
+</div>

@@ -1,0 +1,477 @@
+@{
+    Layout = null;
+    ViewData["Title"] = "Admin Login";
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Login – Prime Vehicle Insurance</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <style>
+        :root {
+            --gold: #D4AF37;
+            --gold-light: #f0d060;
+            --dark: #0e0e0e;
+            --dark-2: #161616;
+            --dark-3: #1f1f1f;
+            --dark-4: #2a2a2a;
+            --text: #e8e8e8;
+            --text-muted: #888;
+            --danger: #e05353;
+            --success: #4caf50;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            background: var(--dark);
+            font-family: 'Inter', system-ui, sans-serif;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Background pattern */
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background:
+                radial-gradient(ellipse 600px 400px at 20% 30%, rgba(212,175,55,0.07) 0%, transparent 70%),
+                radial-gradient(ellipse 400px 500px at 80% 70%, rgba(212,175,55,0.05) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        body::after {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background-image:
+                linear-gradient(rgba(212,175,55,0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(212,175,55,0.03) 1px, transparent 1px);
+            background-size: 50px 50px;
+            pointer-events: none;
+        }
+
+        .auth-wrapper {
+            position: relative;
+            z-index: 1;
+            width: 100%;
+            max-width: 440px;
+            padding: 20px;
+        }
+
+        /* Logo */
+        .auth-logo {
+            text-align: center;
+            margin-bottom: 32px;
+        }
+
+        .auth-logo .shield-icon {
+            width: 64px;
+            height: 64px;
+            background: linear-gradient(135deg, var(--gold), var(--gold-light));
+            border-radius: 16px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 12px;
+            box-shadow: 0 8px 32px rgba(212,175,55,0.3);
+        }
+
+        .auth-logo .shield-icon i {
+            font-size: 28px;
+            color: var(--dark);
+        }
+
+        .auth-logo h1 {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--text);
+            letter-spacing: 0.5px;
+        }
+
+        .auth-logo p {
+            font-size: 12px;
+            color: var(--text-muted);
+            margin-top: 4px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        /* Card */
+        .auth-card {
+            background: var(--dark-2);
+            border: 1px solid rgba(212,175,55,0.15);
+            border-radius: 20px;
+            padding: 36px 32px;
+            box-shadow: 0 24px 64px rgba(0,0,0,0.5);
+        }
+
+        .auth-card h2 {
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--text);
+            margin-bottom: 6px;
+        }
+
+        .auth-card .subtitle {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 28px;
+        }
+
+        /* Alert */
+        .alert {
+            padding: 12px 16px;
+            border-radius: 10px;
+            font-size: 13px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .alert-danger {
+            background: rgba(224,83,83,0.12);
+            border: 1px solid rgba(224,83,83,0.3);
+            color: #ff7f7f;
+        }
+
+        .alert-success {
+            background: rgba(76,175,80,0.12);
+            border: 1px solid rgba(76,175,80,0.3);
+            color: #7ed67e;
+        }
+
+        /* Form */
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 8px;
+        }
+
+        .input-wrapper {
+            position: relative;
+        }
+
+        .input-wrapper i.input-icon {
+            position: absolute;
+            left: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-muted);
+            font-size: 14px;
+            pointer-events: none;
+            transition: color 0.2s;
+        }
+
+        .input-wrapper input {
+            width: 100%;
+            background: var(--dark-3);
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 10px;
+            padding: 12px 14px 12px 42px;
+            color: var(--text);
+            font-size: 14px;
+            outline: none;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+
+        .input-wrapper input::placeholder { color: #555; }
+
+        .input-wrapper input:focus {
+            border-color: var(--gold);
+            box-shadow: 0 0 0 3px rgba(212,175,55,0.12);
+        }
+
+        .input-wrapper input:focus + .input-icon,
+        .input-wrapper:focus-within i.input-icon {
+            color: var(--gold);
+        }
+
+        /* Toggle password */
+        .toggle-pw {
+            position: absolute;
+            right: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            cursor: pointer;
+            font-size: 14px;
+            padding: 0;
+            transition: color 0.2s;
+        }
+
+        .toggle-pw:hover { color: var(--gold); }
+
+        /* Submit button */
+        .btn-login {
+            width: 100%;
+            padding: 13px;
+            background: linear-gradient(135deg, var(--gold), var(--gold-light));
+            color: var(--dark);
+            border: none;
+            border-radius: 10px;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            letter-spacing: 0.5px;
+            transition: transform 0.15s, box-shadow 0.15s, opacity 0.15s;
+            margin-top: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .btn-login:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 8px 24px rgba(212,175,55,0.35);
+        }
+
+        .btn-login:active {
+            transform: translateY(0);
+            opacity: 0.9;
+        }
+
+        /* Footer link */
+        .auth-footer {
+            text-align: center;
+            font-size: 13px;
+            color: var(--text-muted);
+        }
+
+        .auth-footer a {
+            color: var(--gold);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .auth-footer a:hover { text-decoration: underline; }
+
+        /* Back to site */
+        .back-link {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 12px;
+        }
+
+        .back-link a {
+            color: var(--text-muted);
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: color 0.2s;
+        }
+
+        .back-link a:hover { color: var(--gold); }
+
+        .remember-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 18px;
+            font-size: 13px;
+        }
+
+        .remember-row label {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--text-muted);
+            cursor: pointer;
+        }
+
+        .remember-row label input[type="checkbox"] {
+            accent-color: var(--gold);
+            width: 14px;
+            height: 14px;
+        }
+
+        .forgot-link {
+            color: var(--gold);
+            text-decoration: none;
+            font-size: 13px;
+            transition: opacity 0.2s;
+        }
+
+        .forgot-link:hover { opacity: 0.8; text-decoration: underline; }
+
+        .forgot-modal-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.7);
+            z-index: 100;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .forgot-modal-overlay.open { display: flex; }
+
+        .forgot-modal {
+            background: var(--dark-2);
+            border: 1px solid rgba(212,175,55,0.2);
+            border-radius: 16px;
+            padding: 32px;
+            max-width: 360px;
+            width: 90%;
+            text-align: center;
+        }
+
+        .forgot-modal i { font-size: 36px; color: var(--gold); margin-bottom: 14px; }
+        .forgot-modal h3 { color: var(--text); font-size: 18px; margin-bottom: 10px; }
+        .forgot-modal p { color: var(--text-muted); font-size: 13px; line-height: 1.6; }
+        .forgot-modal .close-modal {
+            margin-top: 20px;
+            padding: 10px 24px;
+            background: linear-gradient(135deg, var(--gold), var(--gold-light));
+            color: var(--dark);
+            border: none;
+            border-radius: 8px;
+            font-weight: 700;
+            cursor: pointer;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+    <div class="auth-wrapper">
+        <!-- Logo -->
+        <div class="auth-logo">
+            <div class="shield-icon">
+                <i class="fa-solid fa-shield-crown"></i>
+            </div>
+            <h1>Prime Vehicle Insurance</h1>
+            <p>Secure Login</p>
+        </div>
+
+        <!-- Card -->
+        <div class="auth-card">
+            <h2>Welcome Back</h2>
+            <p class="subtitle">Sign in to your account</p>
+
+            @if (!string.IsNullOrEmpty(ViewBag.Error as string))
+            {
+                <div class="alert alert-danger">
+                    <i class="fa-solid fa-circle-exclamation"></i>
+                    @ViewBag.Error
+                </div>
+            }
+
+            <form method="post" asp-controller="Auth" asp-action="Login" id="loginForm">
+                @Html.AntiForgeryToken()
+
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <div class="input-wrapper">
+                        <i class="fa-solid fa-envelope input-icon"></i>
+                        <input type="email" id="email" name="email" placeholder="you@email.com" required autocomplete="email" />
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <div class="input-wrapper">
+                        <i class="fa-solid fa-lock input-icon"></i>
+                        <input type="password" id="password" name="password" placeholder="••••••••" required autocomplete="current-password" />
+                        <button type="button" class="toggle-pw" onclick="togglePassword('password', this)">
+                            <i class="fa-solid fa-eye"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="remember-row">
+                    <label>
+                        <input type="checkbox" name="rememberMe" id="rememberMe" />
+                        Remember me
+                    </label>
+                    <a href="#" class="forgot-link" onclick="openForgot(); return false;">Forgot Password?</a>
+                </div>
+
+                <button type="submit" class="btn-login" id="loginBtn">
+                    <i class="fa-solid fa-right-to-bracket" id="loginIcon"></i>
+                    <span id="loginText">Sign In</span>
+                </button>
+            </form>
+
+            <div style="text-align:center; margin-top:22px; font-size:13px; color:#888;">
+                Don't have an account?
+                <a href="/Auth/Register" style="color:#D4AF37; font-weight:600; text-decoration:none;">Register here</a>
+            </div>
+
+        </div><!-- /.auth-card -->
+
+        <div class="back-link">
+            <a href="/">
+                <i class="fa-solid fa-arrow-left"></i>
+                Back to main website
+            </a>
+        </div>
+    </div>
+
+    <!-- Forgot Password Modal -->
+    <div class="forgot-modal-overlay" id="forgotOverlay" onclick="closeForgot(event)">
+        <div class="forgot-modal">
+            <i class="fa-solid fa-key"></i>
+            <h3>Password Reset</h3>
+            <p>To reset your password, please contact your admin:<br><br>
+               <strong style="color:var(--gold);">info@primevehicle.pk</strong><br>
+               <strong style="color:var(--gold);">+92 21 111 000 111</strong><br><br>
+               They will reset your password for you.
+            </p>
+            <button class="close-modal" onclick="closeForgot()">OK</button>
+        </div>
+    </div>
+
+    <script>
+        function togglePassword(id, btn) {
+            const input = document.getElementById(id);
+            const icon = btn.querySelector('i');
+            if (input.type === 'password') {
+                input.type = 'text';
+                icon.className = 'fa-solid fa-eye-slash';
+            } else {
+                input.type = 'password';
+                icon.className = 'fa-solid fa-eye';
+            }
+        }
+
+        function openForgot() {
+            document.getElementById('forgotOverlay').classList.add('open');
+        }
+
+        function closeForgot(e) {
+            if (!e || e.target === document.getElementById('forgotOverlay')) {
+                document.getElementById('forgotOverlay').classList.remove('open');
+            }
+        }
+
+        document.getElementById('loginForm').addEventListener('submit', function() {
+            const btn = document.getElementById('loginBtn');
+            const icon = document.getElementById('loginIcon');
+            const text = document.getElementById('loginText');
+            btn.disabled = true;
+            icon.className = 'fa-solid fa-spinner fa-spin';
+            text.textContent = 'Signing in...';
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,65 @@
+@{
+    ViewData["Title"] = "Dashboard - Admin Panel";
+    Layout = "_AdminLayout";
+}
+
+<div class="dash-welcome">
+    <div>
+        <h2 class="dash-heading">Welcome back, <span class="gold-text">@Context.Session.GetString("AdminName")</span> 👋</h2>
+        <p class="dash-sub">Here's what's happening with Prime Vehicle Insurance today.</p>
+    </div>
+    <span class="dash-date">@DateTime.Now.ToString("dddd, dd MMMM yyyy")</span>
+</div>
+
+<!-- Stats Cards -->
+<div class="dash-stats-grid">
+    <div class="dash-stat-card">
+        <div class="dsc-icon dsc-blue"><i class="fa-solid fa-users"></i></div>
+        <div class="dsc-info">
+            <span class="dsc-label">Total Customers</span>
+            <span class="dsc-value">@ViewBag.TotalCustomers</span>
+        </div>
+    </div>
+    <div class="dash-stat-card">
+        <div class="dsc-icon dsc-green"><i class="fa-solid fa-car-side"></i></div>
+        <div class="dsc-info">
+            <span class="dsc-label">Registered Vehicles</span>
+            <span class="dsc-value">@ViewBag.TotalVehicles</span>
+        </div>
+    </div>
+    <div class="dash-stat-card">
+        <div class="dsc-icon dsc-gold"><i class="fa-solid fa-file-shield"></i></div>
+        <div class="dsc-info">
+            <span class="dsc-label">Active Policies</span>
+            <span class="dsc-value">@ViewBag.TotalPolicies</span>
+        </div>
+    </div>
+    <div class="dash-stat-card">
+        <div class="dsc-icon dsc-red"><i class="fa-solid fa-receipt"></i></div>
+        <div class="dsc-info">
+            <span class="dsc-label">Total Expenses</span>
+            <span class="dsc-value">PKR @(((decimal)ViewBag.TotalExpenses).ToString("N0"))</span>
+        </div>
+    </div>
+</div>
+
+<!-- Quick Actions -->
+<div class="dash-section-title">Quick Actions</div>
+<div class="dash-quick-actions">
+    <a href="/Admin/AddCustomer" class="qa-card">
+        <i class="fa-solid fa-user-plus"></i>
+        <span>Add Customer</span>
+    </a>
+    <a href="/Admin/AddVehicle" class="qa-card">
+        <i class="fa-solid fa-circle-plus"></i>
+        <span>Add Vehicle</span>
+    </a>
+    <a href="/Admin/AddPolicy" class="qa-card">
+        <i class="fa-solid fa-file-shield"></i>
+        <span>Create Policy</span>
+    </a>
+    <a href="/Admin/AddExpense" class="qa-card">
+        <i class="fa-solid fa-receipt"></i>
+        <span>Log Expense</span>
+    </a>
+</div>

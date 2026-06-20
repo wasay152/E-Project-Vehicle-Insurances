@@ -1,0 +1,72 @@
+@model IEnumerable<PrimeVehicleInsurance.Models.Vehicle>
+@{
+    ViewData["Title"] = "Vehicles - Admin Panel";
+    Layout = "_AdminLayout";
+}
+
+<div class="page-header-bar">
+    <div>
+        <h1 class="page-title"><i class="fa-solid fa-car-side"></i> Vehicles</h1>
+        <p class="page-subtitle">Manage all registered vehicles</p>
+    </div>
+    <a href="/Admin/AddVehicle" class="btn-gold">
+        <i class="fa-solid fa-circle-plus"></i> Add Vehicle
+    </a>
+</div>
+
+<div class="data-card">
+    @if (!Model.Any())
+    {
+        <div class="empty-state">
+            <i class="fa-solid fa-car"></i>
+            <p>No vehicles found. <a href="/Admin/AddVehicle">Add your first vehicle</a></p>
+        </div>
+    }
+    else
+    {
+        <div class="table-responsive">
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Registration No</th>
+                        <th>Make / Model</th>
+                        <th>Year</th>
+                        <th>Color</th>
+                        <th>Type</th>
+                        <th>Owner</th>
+                        <th>Market Value</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var v in Model)
+                    {
+                        <tr>
+                            <td>@v.Id</td>
+                            <td><strong>@v.RegistrationNo</strong></td>
+                            <td>@v.Make @v.Model</td>
+                            <td>@v.Year</td>
+                            <td>@v.Color</td>
+                            <td><span class="badge badge-info">@v.VehicleType</span></td>
+                            <td>@(v.Customer?.FullName ?? "-")</td>
+                            <td>PKR @v.MarketValue.ToString("N0")</td>
+                            <td class="actions-cell">
+                                <a href="/Admin/EditVehicle/@v.Id" class="btn-icon btn-edit" title="Edit">
+                                    <i class="fa-solid fa-pen-to-square"></i>
+                                </a>
+                                <form method="post" action="/Admin/DeleteVehicle/@v.Id" style="display:inline"
+                                      onsubmit="return confirm('Delete vehicle @v.RegistrationNo?')">
+                                    @Html.AntiForgeryToken()
+                                    <button type="submit" class="btn-icon btn-delete" title="Delete">
+                                        <i class="fa-solid fa-trash"></i>
+                                    </button>
+                                </form>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+</div>

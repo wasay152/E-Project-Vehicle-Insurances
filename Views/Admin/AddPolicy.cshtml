@@ -1,0 +1,141 @@
+@model PrimeVehicleInsurance.Models.Policy
+@{
+    ViewData["Title"] = "Create Policy - Admin Panel";
+    Layout = "_AdminLayout";
+    var customers     = ViewBag.Customers as IEnumerable<PrimeVehicleInsurance.Models.Customer>;
+    var vehicles      = ViewBag.Vehicles  as IEnumerable<PrimeVehicleInsurance.Models.Vehicle>;
+    int?     preCustomerId  = ViewBag.PreselectedCustomerId;
+    int?     preVehicleId   = ViewBag.PreselectedVehicleId;
+    decimal? prePremium     = ViewBag.PreselectedPremiumAmount;
+}
+
+<div class="page-header-bar">
+    <div>
+        <h1 class="page-title"><i class="fa-solid fa-circle-plus"></i> Create Policy</h1>
+        <p class="page-subtitle">Issue a new insurance policy</p>
+    </div>
+    <a href="/Admin/Policies" class="btn-outline">
+        <i class="fa-solid fa-arrow-left"></i> Back to Policies
+    </a>
+</div>
+
+<div class="form-card">
+    <form asp-action="AddPolicy" asp-controller="Admin" method="post">
+        @Html.AntiForgeryToken()
+
+        <div class="form-grid">
+            <div class="form-group">
+                <label asp-for="PolicyNumber">Policy Number <span class="required">*</span></label>
+                <input asp-for="PolicyNumber" class="form-control" value="@ViewBag.PolicyNumber" readonly />
+            </div>
+
+            <div class="form-group">
+                <label asp-for="PolicyType">Policy Type <span class="required">*</span></label>
+                <select asp-for="PolicyType" class="form-control">
+                    <option>Comprehensive</option>
+                    <option>Third Party</option>
+                    <option>Fire &amp; Theft</option>
+                    <option>Third Party Fire &amp; Theft</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="CustomerId">Customer <span class="required">*</span></label>
+                <select asp-for="CustomerId" class="form-control">
+                    <option value="">-- Select Customer --</option>
+                    @if (customers != null)
+                    {
+                        @foreach (var c in customers)
+                        {
+                            if (preCustomerId == c.Id)
+                            {
+                                <option value="@c.Id" selected>@c.FullName — @c.CNIC</option>
+                            }
+                            else
+                            {
+                                <option value="@c.Id">@c.FullName — @c.CNIC</option>
+                            }
+                        }
+                    }
+                </select>
+                <span asp-validation-for="CustomerId" class="field-error"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="VehicleId">Vehicle <span class="required">*</span></label>
+                <select asp-for="VehicleId" class="form-control">
+                    <option value="">-- Select Vehicle --</option>
+                    @if (vehicles != null)
+                    {
+                        @foreach (var v in vehicles)
+                        {
+                            if (preVehicleId == v.Id)
+                            {
+                                <option value="@v.Id" selected>@v.Make @v.Model — @v.RegistrationNo (@(v.Customer?.FullName ?? "N/A"))</option>
+                            }
+                            else
+                            {
+                                <option value="@v.Id">@v.Make @v.Model — @v.RegistrationNo (@(v.Customer?.FullName ?? "N/A"))</option>
+                            }
+                        }
+                    }
+                </select>
+                <span asp-validation-for="VehicleId" class="field-error"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="StartDate">Start Date <span class="required">*</span></label>
+                <input asp-for="StartDate" type="date" class="form-control" value="@DateTime.Today.ToString("yyyy-MM-dd")" />
+                <span asp-validation-for="StartDate" class="field-error"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="EndDate">End Date <span class="required">*</span></label>
+                <input asp-for="EndDate" type="date" class="form-control" value="@DateTime.Today.AddYears(1).ToString("yyyy-MM-dd")" />
+                <span asp-validation-for="EndDate" class="field-error"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="PremiumAmount">Premium Amount (PKR) <span class="required">*</span></label>
+                <input asp-for="PremiumAmount" type="number" step="0.01" class="form-control"
+                       placeholder="e.g. 45000" />
+                <span asp-validation-for="PremiumAmount" class="field-error"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="SumInsured">Sum Insured (PKR)</label>
+                <input asp-for="SumInsured" type="number" step="0.01" class="form-control" placeholder="e.g. 3500000" />
+            </div>
+
+            <div class="form-group">
+                <label asp-for="Status">Status</label>
+                <select asp-for="Status" class="form-control">
+                    <option>Active</option>
+                    <option>Expired</option>
+                    <option>Cancelled</option>
+                </select>
+            </div>
+
+            <div class="form-group form-group-full">
+                <label asp-for="Notes">Notes</label>
+                <textarea asp-for="Notes" class="form-control" rows="3" placeholder="Additional notes..."></textarea>
+            </div>
+        </div>
+
+        <div class="form-actions">
+            <a href="/Admin/Policies" class="btn-outline">Cancel</a>
+            <button type="submit" class="btn-gold">
+                <i class="fa-solid fa-file-shield"></i> Issue Policy
+            </button>
+        </div>
+    </form>
+</div>
+
+@if (prePremium.HasValue)
+{
+    @section Scripts {
+    <script>
+        document.getElementById("PremiumAmount").value = "@prePremium.Value.ToString(System.Globalization.CultureInfo.InvariantCulture)";
+    </script>
+    }
+}

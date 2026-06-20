@@ -1,0 +1,112 @@
+﻿<Project>
+  <ItemGroup>
+    <StaticWebAssetEndpoint Include="_content/PrimeVehicleInsurance/css/admin-components.0hj02vae2x.css">
+      <AssetFile>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..\staticwebassets\css\admin-components.css'))</AssetFile>
+      <Selectors><![CDATA[[]]]></Selectors>
+      <EndpointProperties><![CDATA[[{"Name":"fingerprint","Value":"0hj02vae2x"},{"Name":"integrity","Value":"sha256-lKBRgDOODGoPxyrOMh1Wx0j6dq2xRf\u002Bh9bkyhlZN41U="},{"Name":"label","Value":"_content/PrimeVehicleInsurance/css/admin-components.css"}]]]></EndpointProperties>
+      <ResponseHeaders><![CDATA[[{"Name":"Accept-Ranges","Value":"bytes"},{"Name":"Cache-Control","Value":"max-age=31536000, immutable"},{"Name":"Content-Length","Value":"25724"},{"Name":"Content-Type","Value":"text/css"},{"Name":"ETag","Value":"\u0022lKBRgDOODGoPxyrOMh1Wx0j6dq2xRf\u002Bh9bkyhlZN41U=\u0022"},{"Name":"Last-Modified","Value":"Wed, 17 Jun 2026 18:59:12 GMT"}]]]></ResponseHeaders>
+    </StaticWebAssetEndpoint>
+    <StaticWebAssetEndpoint Include="_content/PrimeVehicleInsurance/css/admin-components.css">
+      <AssetFile>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..\staticwebassets\css\admin-components.css'))</AssetFile>
+      <Selectors><![CDATA[[]]]></Selectors>
+      <EndpointProperties><![CDATA[[{"Name":"integrity","Value":"sha256-lKBRgDOODGoPxyrOMh1Wx0j6dq2xRf\u002Bh9bkyhlZN41U="}]]]></EndpointProperties>
+      <ResponseHeaders><![CDATA[[{"Name":"Accept-Ranges","Value":"bytes"},{"Name":"Cache-Control","Value":"no-cache"},{"Name":"Content-Length","Value":"25724"},{"Name":"Content-Type","Value":"text/css"},{"Name":"ETag","Value":"\u0022lKBRgDOODGoPxyrOMh1Wx0j6dq2xRf\u002Bh9bkyhlZN41U=\u0022"},{"Name":"Last-Modified","Value":"Wed, 17 Jun 2026 18:59:12 GMT"}]]]></ResponseHeaders>
+    </StaticWebAssetEndpoint>
+    <StaticWebAssetEndpoint Include="_content/PrimeVehicleInsurance/css/admin-style.8vc5n261q1.css">
+      <AssetFile>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..\staticwebassets\css\admin-style.css'))</AssetFile>
+      <Selectors><![CDATA[[]]]></Selectors>
+      <EndpointProperties><![CDATA[[{"Name":"fingerprint","Value":"8vc5n261q1"},{"Name":"integrity","Value":"sha256-ZC/9LCykqMMKcIJmktC\u002ByRq9ww30BSFQygRTddwRmTA="},{"Name":"label","Value":"_content/PrimeVehicleInsurance/css/admin-style.css"}]]]></EndpointProperties>
+      <ResponseHeaders><![CDATA[[{"Name":"Accept-Ranges","Value":"bytes"},{"Name":"Cache-Control","Value":"max-age=31536000, immutable"},{"Name":"Content-Length","Value":"9678"},{"Name":"Content-Type","Value":"text/css"},{"Name":"ETag","Value":"\u0022ZC/9LCykqMMKcIJmktC\u002ByRq9ww30BSFQygRTddwRmTA=\u0022"},{"Name":"Last-Modified","Value":"Wed, 17 Jun 2026 08:21:59 GMT"}]]]></ResponseHeaders>
+    </StaticWebAssetEndpoint>
+    <StaticWebAssetEndpoint Include="_content/PrimeVehicleInsurance/css/admin-style.css">
+      <AssetFile>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..\staticwebassets\css\admin-style.css'))</AssetFile>
+      <Selectors><![CDATA[[]]]></Selectors>
+      <EndpointProperties><![CDATA[[{"Name":"integrity","Value":"sha256-ZC/9LCykqMMKcIJmktC\u002ByRq9ww30BSFQygRTddwRmTA="}]]]></EndpointProperties>
+      <ResponseHeaders><![CDATA[[{"Name":"Accept-Ranges","Value":"bytes"},{"Name":"Cache-Control","Value":"no-cache"},{"Name":"Content-Length","Value":"9678"},{"Name":"Content-Type","Value":"text/css"},{"Name":"ETag","Value":"\u0022ZC/9LCykqMMKcIJmktC\u002ByRq9ww30BSFQygRTddwRmTA=\u0022"},{"Name":"Last-Modified","Value":"Wed, 17 Jun 2026 08:21:59 GMT"}]]]></ResponseHeaders>
+    </StaticWebAssetEndpoint>
+    <StaticWebAssetEndpoint Include="_content/PrimeVehicleInsurance/css/admin.8vc5n261q1.css">
+      <AssetFile>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..\staticwebassets\css\admin.css'))</AssetFile>
+      <Selectors><![CDATA[[]]]></Selectors>
+      <EndpointProperties><![CDATA[[{"Name":"fingerprint","Value":"8vc5n261q1"},{"Name":"integrity","Value":"sha256-ZC/9LCykqMMKcIJmktC\u002ByRq9ww30BSFQygRTddwRmTA="},{"Name":"label","Value":"_content/PrimeVehicleInsurance/css/admin.css"}]]]></EndpointProperties>
+      <ResponseHeaders><![CDATA[[{"Name":"Accept-Ranges","Value":"bytes"},{"Name":"Cache-Control","Value":"max-age=31536000, immutable"},{"Name":"Content-Length","Value":"9678"},{"Name":"Content-Type","Value":"text/css"},{"Name":"ETag","Value":"\u0022ZC/9LCykqMMKcIJmktC\u002ByRq9ww30BSFQygRTddwRmTA=\u0022"},{"Name":"Last-Modified","Value":"Wed, 17 Jun 2026 08:21:59 GMT"}]]]></ResponseHeaders>
+    </StaticWebAssetEndpoint>
+    <StaticWebAssetEndpoint Include="_content/PrimeVehicleInsurance/css/admin.css">
+      <AssetFile>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..\staticwebassets\css\admin.css'))</AssetFile>
+      <Selectors><![CDATA[[]]]></Selectors>
+      <EndpointProperties><![CDATA[[{"Name":"integrity","Value":"sha256-ZC/9LCykqMMKcIJmktC\u002ByRq9ww30BSFQygRTddwRmTA="}]]]></EndpointProperties>
+      <ResponseHeaders><![CDATA[[{"Name":"Accept-Ranges","Value":"bytes"},{"Name":"Cache-Control","Value":"no-cache"},{"Name":"Content-Length","Value":"9678"},{"Name":"Content-Type","Value":"text/css"},{"Name":"ETag","Value":"\u0022ZC/9LCykqMMKcIJmktC\u002ByRq9ww30BSFQygRTddwRmTA=\u0022"},{"Name":"Last-Modified","Value":"Wed, 17 Jun 2026 08:21:59 GMT"}]]]></ResponseHeaders>
+    </StaticWebAssetEndpoint>
+    <StaticWebAssetEndpoint Include="_content/PrimeVehicleInsurance/css/site.7nxs93ru8o.css">
+      <AssetFile>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..\staticwebassets\css\site.css'))</AssetFile>
+      <Selectors><![CDATA[[]]]></Selectors>
+      <EndpointProperties><![CDATA[[{"Name":"fingerprint","Value":"7nxs93ru8o"},{"Name":"integrity","Value":"sha256-raFKSmOdlujL9BB0VermalLJq2GrhTc3TYPnq2p6qWM="},{"Name":"label","Value":"_content/PrimeVehicleInsurance/css/site.css"}]]]></EndpointProperties>
+      <ResponseHeaders><![CDATA[[{"Name":"Accept-Ranges","Value":"bytes"},{"Name":"Cache-Control","Value":"max-age=31536000, immutable"},{"Name":"Content-Length","Value":"25757"},{"Name":"Content-Type","Value":"text/css"},{"Name":"ETag","Value":"\u0022raFKSmOdlujL9BB0VermalLJq2GrhTc3TYPnq2p6qWM=\u0022"},{"Name":"Last-Modified","Value":"Wed, 17 Jun 2026 08:21:59 GMT"}]]]></ResponseHeaders>
+    </StaticWebAssetEndpoint>
+    <StaticWebAssetEndpoint Include="_content/PrimeVehicleInsurance/css/site.css">
+      <AssetFile>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..\staticwebassets\css\site.css'))</AssetFile>
+      <Selectors><![CDATA[[]]]></Selectors>
+      <EndpointProperties><![CDATA[[{"Name":"integrity","Value":"sha256-raFKSmOdlujL9BB0VermalLJq2GrhTc3TYPnq2p6qWM="}]]]></EndpointProperties>
+      <ResponseHeaders><![CDATA[[{"Name":"Accept-Ranges","Value":"bytes"},{"Name":"Cache-Control","Value":"no-cache"},{"Name":"Content-Length","Value":"25757"},{"Name":"Content-Type","Value":"text/css"},{"Name":"ETag","Value":"\u0022raFKSmOdlujL9BB0VermalLJq2GrhTc3TYPnq2p6qWM=\u0022"},{"Name":"Last-Modified","Value":"Wed, 17 Jun 2026 08:21:59 GMT"}]]]></ResponseHeaders>
+    </StaticWebAssetEndpoint>
+    <StaticWebAssetEndpoint Include="_content/PrimeVehicleInsurance/js/admin-app.d1ay6h42l3.js">
+      <AssetFile>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..\staticwebassets\js\admin-app.js'))</AssetFile>
+      <Selectors><![CDATA[[]]]></Selectors>
+      <EndpointProperties><![CDATA[[{"Name":"fingerprint","Value":"d1ay6h42l3"},{"Name":"integrity","Value":"sha256-UdHwaU\u002BmKK5ZVKtP5P3GKwZThoqEzw4aTh50TwNOp68="},{"Name":"label","Value":"_content/PrimeVehicleInsurance/js/admin-app.js"}]]]></EndpointProperties>
+      <ResponseHeaders><![CDATA[[{"Name":"Accept-Ranges","Value":"bytes"},{"Name":"Cache-Control","Value":"max-age=31536000, immutable"},{"Name":"Content-Length","Value":"10678"},{"Name":"Content-Type","Value":"text/javascript"},{"Name":"ETag","Value":"\u0022UdHwaU\u002BmKK5ZVKtP5P3GKwZThoqEzw4aTh50TwNOp68=\u0022"},{"Name":"Last-Modified","Value":"Fri, 19 Jun 2026 19:22:48 GMT"}]]]></ResponseHeaders>
+    </StaticWebAssetEndpoint>
+    <StaticWebAssetEndpoint Include="_content/PrimeVehicleInsurance/js/admin-app.js">
+      <AssetFile>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..\staticwebassets\js\admin-app.js'))</AssetFile>
+      <Selectors><![CDATA[[]]]></Selectors>
+      <EndpointProperties><![CDATA[[{"Name":"integrity","Value":"sha256-UdHwaU\u002BmKK5ZVKtP5P3GKwZThoqEzw4aTh50TwNOp68="}]]]></EndpointProperties>
+      <ResponseHeaders><![CDATA[[{"Name":"Accept-Ranges","Value":"bytes"},{"Name":"Cache-Control","Value":"no-cache"},{"Name":"Content-Length","Value":"10678"},{"Name":"Content-Type","Value":"text/javascript"},{"Name":"ETag","Value":"\u0022UdHwaU\u002BmKK5ZVKtP5P3GKwZThoqEzw4aTh50TwNOp68=\u0022"},{"Name":"Last-Modified","Value":"Fri, 19 Jun 2026 19:22:48 GMT"}]]]></ResponseHeaders>
+    </StaticWebAssetEndpoint>
+    <StaticWebAssetEndpoint Include="_content/PrimeVehicleInsurance/js/admin-charts.3kq5brmgpz.js">
+      <AssetFile>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..\staticwebassets\js\admin-charts.js'))</AssetFile>
+      <Selectors><![CDATA[[]]]></Selectors>
+      <EndpointProperties><![CDATA[[{"Name":"fingerprint","Value":"3kq5brmgpz"},{"Name":"integrity","Value":"sha256-TVOOOzZS3v7htu0EbhsWKqaP5cfaGKIYJ\u002B5NDYJ8wmI="},{"Name":"label","Value":"_content/PrimeVehicleInsurance/js/admin-charts.js"}]]]></EndpointProperties>
+      <ResponseHeaders><![CDATA[[{"Name":"Accept-Ranges","Value":"bytes"},{"Name":"Cache-Control","Value":"max-age=31536000, immutable"},{"Name":"Content-Length","Value":"8843"},{"Name":"Content-Type","Value":"text/javascript"},{"Name":"ETag","Value":"\u0022TVOOOzZS3v7htu0EbhsWKqaP5cfaGKIYJ\u002B5NDYJ8wmI=\u0022"},{"Name":"Last-Modified","Value":"Fri, 19 Jun 2026 18:48:51 GMT"}]]]></ResponseHeaders>
+    </StaticWebAssetEndpoint>
+    <StaticWebAssetEndpoint Include="_content/PrimeVehicleInsurance/js/admin-charts.js">
+      <AssetFile>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..\staticwebassets\js\admin-charts.js'))</AssetFile>
+      <Selectors><![CDATA[[]]]></Selectors>
+      <EndpointProperties><![CDATA[[{"Name":"integrity","Value":"sha256-TVOOOzZS3v7htu0EbhsWKqaP5cfaGKIYJ\u002B5NDYJ8wmI="}]]]></EndpointProperties>
+      <ResponseHeaders><![CDATA[[{"Name":"Accept-Ranges","Value":"bytes"},{"Name":"Cache-Control","Value":"no-cache"},{"Name":"Content-Length","Value":"8843"},{"Name":"Content-Type","Value":"text/javascript"},{"Name":"ETag","Value":"\u0022TVOOOzZS3v7htu0EbhsWKqaP5cfaGKIYJ\u002B5NDYJ8wmI=\u0022"},{"Name":"Last-Modified","Value":"Fri, 19 Jun 2026 18:48:51 GMT"}]]]></ResponseHeaders>
+    </StaticWebAssetEndpoint>
+    <StaticWebAssetEndpoint Include="_content/PrimeVehicleInsurance/js/admin-data.js">
+      <AssetFile>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..\staticwebassets\js\admin-data.js'))</AssetFile>
+      <Selectors><![CDATA[[]]]></Selectors>
+      <EndpointProperties><![CDATA[[{"Name":"integrity","Value":"sha256-f41No68YUXqgcFQx65ipAcOx/Wt326zDtlaXHoB\u002B98U="}]]]></EndpointProperties>
+      <ResponseHeaders><![CDATA[[{"Name":"Accept-Ranges","Value":"bytes"},{"Name":"Cache-Control","Value":"no-cache"},{"Name":"Content-Length","Value":"14097"},{"Name":"Content-Type","Value":"text/javascript"},{"Name":"ETag","Value":"\u0022f41No68YUXqgcFQx65ipAcOx/Wt326zDtlaXHoB\u002B98U=\u0022"},{"Name":"Last-Modified","Value":"Wed, 17 Jun 2026 08:21:59 GMT"}]]]></ResponseHeaders>
+    </StaticWebAssetEndpoint>
+    <StaticWebAssetEndpoint Include="_content/PrimeVehicleInsurance/js/admin-data.tx8521xn0q.js">
+      <AssetFile>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..\staticwebassets\js\admin-data.js'))</AssetFile>
+      <Selectors><![CDATA[[]]]></Selectors>
+      <EndpointProperties><![CDATA[[{"Name":"fingerprint","Value":"tx8521xn0q"},{"Name":"integrity","Value":"sha256-f41No68YUXqgcFQx65ipAcOx/Wt326zDtlaXHoB\u002B98U="},{"Name":"label","Value":"_content/PrimeVehicleInsurance/js/admin-data.js"}]]]></EndpointProperties>
+      <ResponseHeaders><![CDATA[[{"Name":"Accept-Ranges","Value":"bytes"},{"Name":"Cache-Control","Value":"max-age=31536000, immutable"},{"Name":"Content-Length","Value":"14097"},{"Name":"Content-Type","Value":"text/javascript"},{"Name":"ETag","Value":"\u0022f41No68YUXqgcFQx65ipAcOx/Wt326zDtlaXHoB\u002B98U=\u0022"},{"Name":"Last-Modified","Value":"Wed, 17 Jun 2026 08:21:59 GMT"}]]]></ResponseHeaders>
+    </StaticWebAssetEndpoint>
+    <StaticWebAssetEndpoint Include="_content/PrimeVehicleInsurance/js/admin-pages.js">
+      <AssetFile>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..\staticwebassets\js\admin-pages.js'))</AssetFile>
+      <Selectors><![CDATA[[]]]></Selectors>
+      <EndpointProperties><![CDATA[[{"Name":"integrity","Value":"sha256-y4w7GFSZX2zBNfQu/BIgq3LVdrb8Yeoe2M\u002BF0D8Tjhc="}]]]></EndpointProperties>
+      <ResponseHeaders><![CDATA[[{"Name":"Accept-Ranges","Value":"bytes"},{"Name":"Cache-Control","Value":"no-cache"},{"Name":"Content-Length","Value":"115153"},{"Name":"Content-Type","Value":"text/javascript"},{"Name":"ETag","Value":"\u0022y4w7GFSZX2zBNfQu/BIgq3LVdrb8Yeoe2M\u002BF0D8Tjhc=\u0022"},{"Name":"Last-Modified","Value":"Wed, 17 Jun 2026 08:21:59 GMT"}]]]></ResponseHeaders>
+    </StaticWebAssetEndpoint>
+    <StaticWebAssetEndpoint Include="_content/PrimeVehicleInsurance/js/admin-pages.pj7s6idpzn.js">
+      <AssetFile>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..\staticwebassets\js\admin-pages.js'))</AssetFile>
+      <Selectors><![CDATA[[]]]></Selectors>
+      <EndpointProperties><![CDATA[[{"Name":"fingerprint","Value":"pj7s6idpzn"},{"Name":"integrity","Value":"sha256-y4w7GFSZX2zBNfQu/BIgq3LVdrb8Yeoe2M\u002BF0D8Tjhc="},{"Name":"label","Value":"_content/PrimeVehicleInsurance/js/admin-pages.js"}]]]></EndpointProperties>
+      <ResponseHeaders><![CDATA[[{"Name":"Accept-Ranges","Value":"bytes"},{"Name":"Cache-Control","Value":"max-age=31536000, immutable"},{"Name":"Content-Length","Value":"115153"},{"Name":"Content-Type","Value":"text/javascript"},{"Name":"ETag","Value":"\u0022y4w7GFSZX2zBNfQu/BIgq3LVdrb8Yeoe2M\u002BF0D8Tjhc=\u0022"},{"Name":"Last-Modified","Value":"Wed, 17 Jun 2026 08:21:59 GMT"}]]]></ResponseHeaders>
+    </StaticWebAssetEndpoint>
+    <StaticWebAssetEndpoint Include="_content/PrimeVehicleInsurance/js/site.8gvwnesh05.js">
+      <AssetFile>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..\staticwebassets\js\site.js'))</AssetFile>
+      <Selectors><![CDATA[[]]]></Selectors>
+      <EndpointProperties><![CDATA[[{"Name":"fingerprint","Value":"8gvwnesh05"},{"Name":"integrity","Value":"sha256-ONYVrHWmmYN/2vZLcW8PsS0/AjjHmdokY2fUtYJFm4U="},{"Name":"label","Value":"_content/PrimeVehicleInsurance/js/site.js"}]]]></EndpointProperties>
+      <ResponseHeaders><![CDATA[[{"Name":"Accept-Ranges","Value":"bytes"},{"Name":"Cache-Control","Value":"max-age=31536000, immutable"},{"Name":"Content-Length","Value":"9308"},{"Name":"Content-Type","Value":"text/javascript"},{"Name":"ETag","Value":"\u0022ONYVrHWmmYN/2vZLcW8PsS0/AjjHmdokY2fUtYJFm4U=\u0022"},{"Name":"Last-Modified","Value":"Wed, 17 Jun 2026 08:21:59 GMT"}]]]></ResponseHeaders>
+    </StaticWebAssetEndpoint>
+    <StaticWebAssetEndpoint Include="_content/PrimeVehicleInsurance/js/site.js">
+      <AssetFile>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..\staticwebassets\js\site.js'))</AssetFile>
+      <Selectors><![CDATA[[]]]></Selectors>
+      <EndpointProperties><![CDATA[[{"Name":"integrity","Value":"sha256-ONYVrHWmmYN/2vZLcW8PsS0/AjjHmdokY2fUtYJFm4U="}]]]></EndpointProperties>
+      <ResponseHeaders><![CDATA[[{"Name":"Accept-Ranges","Value":"bytes"},{"Name":"Cache-Control","Value":"no-cache"},{"Name":"Content-Length","Value":"9308"},{"Name":"Content-Type","Value":"text/javascript"},{"Name":"ETag","Value":"\u0022ONYVrHWmmYN/2vZLcW8PsS0/AjjHmdokY2fUtYJFm4U=\u0022"},{"Name":"Last-Modified","Value":"Wed, 17 Jun 2026 08:21:59 GMT"}]]]></ResponseHeaders>
+    </StaticWebAssetEndpoint>
+  </ItemGroup>
+</Project>

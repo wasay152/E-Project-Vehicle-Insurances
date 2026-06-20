@@ -1,0 +1,9 @@
+wwwroot\css\admin.css
+wwwroot\css\admin-components.css
+wwwroot\css\admin-style.css
+wwwroot\css\site.css
+wwwroot\js\admin-app.js
+wwwroot\js\admin-charts.js
+wwwroot\js\admin-data.js
+wwwroot\js\admin-pages.js
+wwwroot\js\site.js

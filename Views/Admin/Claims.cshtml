@@ -1,0 +1,115 @@
+@model IEnumerable<PrimeVehicleInsurance.Models.Claim>
+@{
+    ViewData["Title"] = "Claims - Admin Panel";
+    Layout = "_AdminLayout";
+}
+
+<div class="page-header-bar">
+    <div>
+        <h1 class="page-title"><i class="fa-solid fa-car-burst"></i> Claims</h1>
+        <p class="page-subtitle">Manage all insurance claim requests and their status</p>
+    </div>
+    <a href="/Admin/AddClaim" class="btn-gold">
+        <i class="fa-solid fa-plus"></i> New Claim
+    </a>
+</div>
+
+@{
+    var pending     = Model.Count(c => c.Status == "Pending");
+    var underReview = Model.Count(c => c.Status == "Under Review");
+    var approved    = Model.Count(c => c.Status == "Approved");
+    var paid        = Model.Count(c => c.Status == "Paid");
+    var rejected    = Model.Count(c => c.Status == "Rejected");
+}
+
+<div style="display:flex;gap:12px;flex-wrap:wrap;margin-bottom:1.5rem;">
+    <div style="background:var(--bg-card);border:1px solid var(--border);border-radius:10px;padding:14px 20px;min-width:120px;text-align:center;">
+        <div style="font-size:1.5rem;font-weight:700;color:#f0a030;">@pending</div>
+        <div style="font-size:11px;color:var(--text-muted);">Pending</div>
+    </div>
+    <div style="background:var(--bg-card);border:1px solid var(--border);border-radius:10px;padding:14px 20px;min-width:120px;text-align:center;">
+        <div style="font-size:1.5rem;font-weight:700;color:#63b3ed;">@underReview</div>
+        <div style="font-size:11px;color:var(--text-muted);">Under Review</div>
+    </div>
+    <div style="background:var(--bg-card);border:1px solid var(--border);border-radius:10px;padding:14px 20px;min-width:120px;text-align:center;">
+        <div style="font-size:1.5rem;font-weight:700;color:#68d391;">@approved</div>
+        <div style="font-size:11px;color:var(--text-muted);">Approved</div>
+    </div>
+    <div style="background:var(--bg-card);border:1px solid var(--border);border-radius:10px;padding:14px 20px;min-width:120px;text-align:center;">
+        <div style="font-size:1.5rem;font-weight:700;color:var(--gold);">@paid</div>
+        <div style="font-size:11px;color:var(--text-muted);">Paid</div>
+    </div>
+    <div style="background:var(--bg-card);border:1px solid var(--border);border-radius:10px;padding:14px 20px;min-width:120px;text-align:center;">
+        <div style="font-size:1.5rem;font-weight:700;color:#fc8149;">@rejected</div>
+        <div style="font-size:11px;color:var(--text-muted);">Rejected</div>
+    </div>
+</div>
+
+<div class="data-card">
+    @if (!Model.Any())
+    {
+        <div class="empty-state">
+            <i class="fa-solid fa-car-burst" style="font-size:3rem;color:var(--text-muted);margin-bottom:1rem;"></i>
+            <p>No claims found. <a href="/Admin/AddClaim">Register the first claim</a></p>
+        </div>
+    }
+    else
+    {
+        <div class="table-responsive">
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Claim #</th>
+                        <th>Customer</th>
+                        <th>Policy</th>
+                        <th>Incident Type</th>
+                        <th>Incident Date</th>
+                        <th>Claimed (PKR)</th>
+                        <th>Approved (PKR)</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var c in Model)
+                    {
+                        var badgeStyle = c.Status switch {
+                            "Pending"      => "background:#f0a030;color:#000",
+                            "Under Review" => "background:#63b3ed;color:#000",
+                            "Approved"     => "background:#68d391;color:#000",
+                            "Paid"         => "background:var(--gold);color:#000",
+                            "Rejected"     => "background:#fc8149;color:#fff",
+                            _              => "background:#888;color:#fff"
+                        };
+                        <tr>
+                            <td><strong>@c.ClaimNumber</strong></td>
+                            <td>@(c.Customer?.FullName ?? "—")</td>
+                            <td>@(c.Policy?.PolicyNumber ?? "—")</td>
+                            <td>@c.IncidentType</td>
+                            <td>@c.IncidentDate.ToString("dd MMM yyyy")</td>
+                            <td>@c.ClaimedAmount.ToString("N0")</td>
+                            <td>@(c.ApprovedAmount.HasValue ? c.ApprovedAmount.Value.ToString("N0") : "—")</td>
+                            <td>
+                                <span style="padding:3px 10px;border-radius:999px;font-size:.78rem;@badgeStyle">
+                                    @c.Status
+                                </span>
+                            </td>
+                            <td class="actions-cell">
+                                <a href="/Admin/EditClaim/@c.Id" class="btn-icon btn-edit" title="Edit">
+                                    <i class="fa-solid fa-pen-to-square"></i>
+                                </a>
+                                <form method="post" action="/Admin/DeleteClaim/@c.Id" style="display:inline"
+                                      onsubmit="return confirm('Delete claim @c.ClaimNumber?')">
+                                    @Html.AntiForgeryToken()
+                                    <button type="submit" class="btn-icon btn-delete" title="Delete">
+                                        <i class="fa-solid fa-trash"></i>
+                                    </button>
+                                </form>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+</div>

@@ -1,0 +1,61 @@
+{
+  "Files": [
+    {
+      "Id": "C:\\Users\\Administrator\\Downloads\\E-project 2412c\\E-Project Vehicle Insurance Mangnement System\\e-project\\wwwroot\\css\\admin-components.css",
+      "PackagePath": "staticwebassets\\css\\admin-components.css"
+    },
+    {
+      "Id": "C:\\Users\\Administrator\\Downloads\\E-project 2412c\\E-Project Vehicle Insurance Mangnement System\\e-project\\wwwroot\\css\\admin-style.css",
+      "PackagePath": "staticwebassets\\css\\admin-style.css"
+    },
+    {
+      "Id": "C:\\Users\\Administrator\\Downloads\\E-project 2412c\\E-Project Vehicle Insurance Mangnement System\\e-project\\wwwroot\\css\\admin.css",
+      "PackagePath": "staticwebassets\\css\\admin.css"
+    },
+    {
+      "Id": "C:\\Users\\Administrator\\Downloads\\E-project 2412c\\E-Project Vehicle Insurance Mangnement System\\e-project\\wwwroot\\css\\site.css",
+      "PackagePath": "staticwebassets\\css\\site.css"
+    },
+    {
+      "Id": "C:\\Users\\Administrator\\Downloads\\E-project 2412c\\E-Project Vehicle Insurance Mangnement System\\e-project\\wwwroot\\js\\admin-app.js",
+      "PackagePath": "staticwebassets\\js\\admin-app.js"
+    },
+    {
+      "Id": "C:\\Users\\Administrator\\Downloads\\E-project 2412c\\E-Project Vehicle Insurance Mangnement System\\e-project\\wwwroot\\js\\admin-charts.js",
+      "PackagePath": "staticwebassets\\js\\admin-charts.js"
+    },
+    {
+      "Id": "C:\\Users\\Administrator\\Downloads\\E-project 2412c\\E-Project Vehicle Insurance Mangnement System\\e-project\\wwwroot\\js\\admin-data.js",
+      "PackagePath": "staticwebassets\\js\\admin-data.js"
+    },
+    {
+      "Id": "C:\\Users\\Administrator\\Downloads\\E-project 2412c\\E-Project Vehicle Insurance Mangnement System\\e-project\\wwwroot\\js\\admin-pages.js",
+      "PackagePath": "staticwebassets\\js\\admin-pages.js"
+    },
+    {
+      "Id": "C:\\Users\\Administrator\\Downloads\\E-project 2412c\\E-Project Vehicle Insurance Mangnement System\\e-project\\wwwroot\\js\\site.js",
+      "PackagePath": "staticwebassets\\js\\site.js"
+    },
+    {
+      "Id": "obj\\Debug\\net8.0\\staticwebassets\\msbuild.PrimeVehicleInsurance.Microsoft.AspNetCore.StaticWebAssetEndpoints.props",
+      "PackagePath": "build\\Microsoft.AspNetCore.StaticWebAssetEndpoints.props"
+    },
+    {
+      "Id": "obj\\Debug\\net8.0\\staticwebassets\\msbuild.PrimeVehicleInsurance.Microsoft.AspNetCore.StaticWebAssets.props",
+      "PackagePath": "build\\Microsoft.AspNetCore.StaticWebAssets.props"
+    },
+    {
+      "Id": "obj\\Debug\\net8.0\\staticwebassets\\msbuild.build.PrimeVehicleInsurance.props",
+      "PackagePath": "build\\PrimeVehicleInsurance.props"
+    },
+    {
+      "Id": "obj\\Debug\\net8.0\\staticwebassets\\msbuild.buildMultiTargeting.PrimeVehicleInsurance.props",
+      "PackagePath": "buildMultiTargeting\\PrimeVehicleInsurance.props"
+    },
+    {
+      "Id": "obj\\Debug\\net8.0\\staticwebassets\\msbuild.buildTransitive.PrimeVehicleInsurance.props",
+      "PackagePath": "buildTransitive\\PrimeVehicleInsurance.props"
+    }
+  ],
+  "ElementsToRemove": []
+}

@@ -1,0 +1,296 @@
+@{
+    ViewData["Title"] = "Types of Insurance - Prime Vehicle";
+    ViewData["Description"] = "Comprehensive coverage plans";
+    Layout = "_Layout";
+}
+
+</div>
+
+  <!-- ── PAGE HERO ── -->
+  <section class="page-hero">
+    <div class="container">
+      <div class="gold-divider centered"></div>
+      <span class="section-tag">Coverage Plans</span>
+      <h1>Types of <span style="color:var(--gold)">Insurance</span></h1>
+      <p>Choose from our carefully crafted plans — each designed to deliver maximum protection at the right price point for your vehicle and lifestyle.</p>
+    </div>
+  </section>
+
+  <!-- ── PLANS ── -->
+  <section class="section" id="plans">
+    <div class="container">
+      <div class="section-header centered fade-in">
+        <div class="gold-divider centered"></div>
+        <span class="section-tag">Our Plans</span>
+        <h2>Pick the Plan That Fits You</h2>
+        <p>Flexible coverage options with transparent pricing. No hidden fees, no surprises.</p>
+      </div>
+      <div class="grid-3" style="align-items:stretch;">
+
+        <!-- Basic Plan -->
+        <div class="card plan-card fade-in fade-in-delay-1" style="display:flex; flex-direction:column;">
+          <span class="plan-name">Basic</span>
+          <div class="plan-price">
+            <span class="currency">PKR</span>
+            <span class="amount">3,500</span>
+            <span class="period">/ month</span>
+          </div>
+          <p style="font-size:13px; color:var(--text-muted);">Essential protection for everyday drivers. Covers the fundamentals you need to stay on the road legally and safely.</p>
+          <div class="plan-divider"></div>
+          <div class="plan-features">
+            <div class="plan-feature"><span class="check">✓</span> Third-party liability coverage</div>
+            <div class="plan-feature"><span class="check">✓</span> Accident damage (basic)</div>
+            <div class="plan-feature"><span class="check">✓</span> Roadside assistance</div>
+            <div class="plan-feature"><span class="check">✓</span> Windshield replacement</div>
+            <div class="plan-feature"><span class="cross">✕</span> Theft coverage</div>
+            <div class="plan-feature"><span class="cross">✕</span> Natural disaster coverage</div>
+            <div class="plan-feature"><span class="cross">✕</span> Premium assistance</div>
+            <div class="plan-feature"><span class="cross">✕</span> Engine protection add-on</div>
+          </div>
+          <a href="/Home/Contact" class="btn btn-outline" id="basicPlanBtn">Get Started</a>
+        </div>
+
+        <!-- Standard Plan (Featured) -->
+        <div class="card plan-card featured fade-in fade-in-delay-2" style="display:flex; flex-direction:column; position:relative;">
+          <div class="plan-badge" style="position:absolute; top:-14px; left:50%; transform:translateX(-50%);">Most Popular</div>
+          <span class="plan-name">Standard</span>
+          <div class="plan-price">
+            <span class="currency">PKR</span>
+            <span class="amount">7,200</span>
+            <span class="period">/ month</span>
+          </div>
+          <p style="font-size:13px; color:var(--text-muted);">Our bestselling plan. Comprehensive coverage for modern drivers who want complete peace of mind without premium pricing.</p>
+          <div class="plan-divider"></div>
+          <div class="plan-features">
+            <div class="plan-feature"><span class="check">✓</span> Third-party liability coverage</div>
+            <div class="plan-feature"><span class="check">✓</span> Accident damage (full)</div>
+            <div class="plan-feature"><span class="check">✓</span> Roadside assistance (24/7)</div>
+            <div class="plan-feature"><span class="check">✓</span> Windshield replacement</div>
+            <div class="plan-feature"><span class="check">✓</span> Theft coverage</div>
+            <div class="plan-feature"><span class="check">✓</span> Natural disaster coverage</div>
+            <div class="plan-feature"><span class="cross">✕</span> Premium assistance</div>
+            <div class="plan-feature"><span class="cross">✕</span> Engine protection add-on</div>
+          </div>
+          <a href="/Home/Contact" class="btn btn-primary" id="standardPlanBtn">Get Started</a>
+        </div>
+
+        <!-- Premium Plan -->
+        <div class="card plan-card fade-in fade-in-delay-3" style="display:flex; flex-direction:column;">
+          <span class="plan-name">Premium</span>
+          <div class="plan-price">
+            <span class="currency">PKR</span>
+            <span class="amount">14,900</span>
+            <span class="period">/ month</span>
+          </div>
+          <p style="font-size:13px; color:var(--text-muted);">The ultimate in vehicle protection. End-to-end coverage with priority claim handling and a dedicated account manager.</p>
+          <div class="plan-divider"></div>
+          <div class="plan-features">
+            <div class="plan-feature"><span class="check">✓</span> Third-party liability coverage</div>
+            <div class="plan-feature"><span class="check">✓</span> Accident damage (full + rental)</div>
+            <div class="plan-feature"><span class="check">✓</span> Roadside assistance (VIP 24/7)</div>
+            <div class="plan-feature"><span class="check">✓</span> Windshield replacement</div>
+            <div class="plan-feature"><span class="check">✓</span> Theft coverage</div>
+            <div class="plan-feature"><span class="check">✓</span> Natural disaster coverage</div>
+            <div class="plan-feature"><span class="check">✓</span> Premium assistance</div>
+            <div class="plan-feature"><span class="check">✓</span> Engine protection add-on</div>
+          </div>
+          <a href="/Home/Contact" class="btn btn-outline" id="premiumPlanBtn">Get Started</a>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ── COMPARISON TABLE ── -->
+  <section class="section" id="comparison" style="background:var(--bg-card); border-top:1px solid var(--gold-border); padding-top:60px; padding-bottom:80px;">
+    <div class="container">
+      <div class="section-header centered fade-in">
+        <div class="gold-divider centered"></div>
+        <span class="section-tag">Plan Comparison</span>
+        <h2>Feature-by-Feature Breakdown</h2>
+        <p>See exactly what each plan covers so you can make the most informed decision.</p>
+      </div>
+      <div style="overflow-x:auto;" class="fade-in">
+        <table class="comparison-table">
+          <thead>
+            <tr>
+              <th style="text-align:left;">Feature</th>
+              <th>Basic</th>
+              <th>Standard</th>
+              <th>Premium</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Monthly Premium</td>
+              <td style="color:var(--gold); font-weight:600;">PKR 3,500</td>
+              <td style="color:var(--gold); font-weight:600;">PKR 7,200</td>
+              <td style="color:var(--gold); font-weight:600;">PKR 14,900</td>
+            </tr>
+            <tr>
+              <td>Accident Coverage</td>
+              <td>Basic</td>
+              <td class="check">✓ Full</td>
+              <td class="check">✓ Full + Rental</td>
+            </tr>
+            <tr>
+              <td>Third-Party Liability</td>
+              <td class="check">✓</td>
+              <td class="check">✓</td>
+              <td class="check">✓</td>
+            </tr>
+            <tr>
+              <td>Theft Coverage</td>
+              <td class="cross">✕</td>
+              <td class="check">✓</td>
+              <td class="check">✓</td>
+            </tr>
+            <tr>
+              <td>Natural Disaster</td>
+              <td class="cross">✕</td>
+              <td class="check">✓</td>
+              <td class="check">✓</td>
+            </tr>
+            <tr>
+              <td>24/7 Support</td>
+              <td>Business hours</td>
+              <td class="check">✓ 24/7</td>
+              <td class="check">✓ VIP 24/7</td>
+            </tr>
+            <tr>
+              <td>Roadside Assistance</td>
+              <td class="check">✓</td>
+              <td class="check">✓</td>
+              <td class="check">✓ VIP</td>
+            </tr>
+            <tr>
+              <td>Premium Assistance</td>
+              <td class="cross">✕</td>
+              <td class="cross">✕</td>
+              <td class="check">✓</td>
+            </tr>
+            <tr>
+              <td>Engine Protection</td>
+              <td class="cross">✕</td>
+              <td class="cross">✕</td>
+              <td class="check">✓</td>
+            </tr>
+            <tr>
+              <td>Dedicated Account Manager</td>
+              <td class="cross">✕</td>
+              <td class="cross">✕</td>
+              <td class="check">✓</td>
+            </tr>
+            <tr>
+              <td>Claims Turnaround</td>
+              <td>5–7 business days</td>
+              <td>48 hours</td>
+              <td class="check">✓ Same day</td>
+            </tr>
+            <tr>
+              <td>Windshield Replacement</td>
+              <td class="check">✓</td>
+              <td class="check">✓</td>
+              <td class="check">✓</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── FAQ / EXTRA INFO ── -->
+  <section class="section" id="faq">
+    <div class="container">
+      <div class="section-header centered fade-in">
+        <div class="gold-divider centered"></div>
+        <span class="section-tag">Common Questions</span>
+        <h2>Everything You Need to Know</h2>
+      </div>
+      <div class="grid-2" style="gap:24px;">
+        <div class="card fade-in fade-in-delay-1">
+          <h3 style="color:var(--gold); font-size:15px; margin-bottom:10px;">How do I file a claim?</h3>
+          <p>Lodge a claim 24/7 through our mobile app, website, or by calling +92 21 111 000 111. Our team will guide you through every step of the process.</p>
+        </div>
+        <div class="card fade-in fade-in-delay-2">
+          <h3 style="color:var(--gold); font-size:15px; margin-bottom:10px;">Can I switch plans mid-term?</h3>
+          <p>Yes! You can upgrade or downgrade your plan at any time. The difference will be prorated and reflected in your next billing cycle.</p>
+        </div>
+        <div class="card fade-in fade-in-delay-1">
+          <h3 style="color:var(--gold); font-size:15px; margin-bottom:10px;">What vehicles are eligible?</h3>
+          <p>We cover all registered passenger vehicles, SUVs, and light commercial vehicles in Pakistan. Luxury and classic vehicles may require a premium assessment.</p>
+        </div>
+        <div class="card fade-in fade-in-delay-2">
+          <h3 style="color:var(--gold); font-size:15px; margin-bottom:10px;">Is there a no-claim bonus?</h3>
+          <p>Absolutely. Policyholders who complete a full year without filing a claim receive a 10–15% discount on their renewal premium — rewarding safe driving.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── CTA STRIP ── -->
+  <section class="section" style="padding-top:0;">
+    <div class="container">
+      <div class="cta-strip fade-in">
+        <div>
+          <div class="gold-divider"></div>
+          <h2>Not Sure Which Plan Is Right for You?</h2>
+          <p>Our insurance advisors are available 6 days a week to help you find the perfect coverage. Call us at +92 21 111 000 111 or send a message.</p>
+        </div>
+        <a href="/Home/Contact" class="btn btn-primary btn-lg" id="insuranceCtaBtn">Talk to an Advisor</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── FOOTER ── -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="footer-logo">⬡ Prime Vehicle Insurance</div>
+          <p>Pakistan's premier vehicle insurance provider since 2010. Offering luxury protection with honesty, speed, and care.</p>
+          <div class="footer-socials">
+            <a href="#" class="footer-social-icon" aria-label="Facebook">f</a>
+            <a href="#" class="footer-social-icon" aria-label="Twitter">𝕏</a>
+            <a href="#" class="footer-social-icon" aria-label="LinkedIn">in</a>
+            <a href="#" class="footer-social-icon" aria-label="Instagram">◈</a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="/">Home</a></li>
+            <li><a href="/Home/About">About Us</a></li>
+            <li><a href="/Home/Insurance">Types of Insurance</a></li>
+            <li><a href="/Home/Testimonials">Testimonials</a></li>
+            <li><a href="/Home/Contact">Contact Us</a></li>
+            <li><a href="sitemap.html">Sitemap</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Contact Info</h4>
+          <div class="footer-contact-item">
+            <span class="icon">📍</span>
+            <span>Suite 701, Ocean Tower, Block 9, Clifton, Karachi 75600, Pakistan</span>
+          </div>
+          <div class="footer-contact-item">
+            <span class="icon">📞</span>
+            <span>+92 21 111 000 111</span>
+          </div>
+          <div class="footer-contact-item">
+            <span class="icon">✉</span>
+            <span>info@primevehicle.pk</span>
+          </div>
+          <div class="footer-contact-item">
+            <span class="icon">🕐</span>
+            <span>Mon–Fri: 9:00 AM – 6:00 PM</span>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2024 <span>Prime Vehicle Insurance</span>. All rights reserved. Vehicle Insurance Management System.</p>
+        <p>Licensed by SECP Pakistan</p>
+      </div>
+    </div>
+  </footer>
+

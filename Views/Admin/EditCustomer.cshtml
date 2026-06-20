@@ -1,0 +1,85 @@
+@model PrimeVehicleInsurance.Models.Customer
+@{
+    ViewData["Title"] = "Edit Customer - Admin Panel";
+    Layout = "_AdminLayout";
+}
+
+<div class="page-header-bar">
+    <div>
+        <h1 class="page-title"><i class="fa-solid fa-user-pen"></i> Edit Customer</h1>
+        <p class="page-subtitle">Update customer information</p>
+    </div>
+    <a href="/Admin/Customers" class="btn-outline">
+        <i class="fa-solid fa-arrow-left"></i> Back to Customers
+    </a>
+</div>
+
+<div class="form-card">
+    <form asp-action="EditCustomer" asp-controller="Admin" method="post">
+        @Html.AntiForgeryToken()
+        <input asp-for="Id" type="hidden" />
+        <input asp-for="CreatedAt" type="hidden" />
+
+        <div class="form-grid">
+            <div class="form-group">
+                <label asp-for="FullName">Full Name <span class="required">*</span></label>
+                <input asp-for="FullName" class="form-control" />
+                <span asp-validation-for="FullName" class="field-error"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="CNIC">CNIC <span class="required">*</span></label>
+                <input asp-for="CNIC" class="form-control" maxlength="15" />
+                <span asp-validation-for="CNIC" class="field-error"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="Email">Email <span class="required">*</span></label>
+                <input asp-for="Email" type="email" class="form-control" />
+                <span asp-validation-for="Email" class="field-error"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="Phone">Phone</label>
+                <input asp-for="Phone" class="form-control" />
+            </div>
+
+            <div class="form-group">
+                <label asp-for="City">City</label>
+                <select asp-for="City" class="form-control">
+                    <option value="">-- Select City --</option>
+                    <option>Karachi</option>
+                    <option>Lahore</option>
+                    <option>Islamabad</option>
+                    <option>Rawalpindi</option>
+                    <option>Faisalabad</option>
+                    <option>Multan</option>
+                    <option>Peshawar</option>
+                    <option>Quetta</option>
+                    <option>Hyderabad</option>
+                    <option>Sialkot</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="IsActive">Status</label>
+                <select asp-for="IsActive" class="form-control">
+                    <option value="true">Active</option>
+                    <option value="false">Inactive</option>
+                </select>
+            </div>
+
+            <div class="form-group form-group-full">
+                <label asp-for="Address">Address</label>
+                <textarea asp-for="Address" class="form-control" rows="3"></textarea>
+            </div>
+        </div>
+
+        <div class="form-actions">
+            <a href="/Admin/Customers" class="btn-outline">Cancel</a>
+            <button type="submit" class="btn-gold">
+                <i class="fa-solid fa-floppy-disk"></i> Update Customer
+            </button>
+        </div>
+    </form>
+</div>

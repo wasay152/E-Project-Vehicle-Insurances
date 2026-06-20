@@ -1,0 +1,88 @@
+@model IEnumerable<PrimeVehicleInsurance.Models.Expense>
+@{
+    ViewData["Title"] = "Expenses - Admin Panel";
+    Layout = "_AdminLayout";
+}
+
+<div class="page-header-bar">
+    <div>
+        <h1 class="page-title"><i class="fa-solid fa-receipt"></i> Expenses</h1>
+        <p class="page-subtitle">Track and manage all company expenses</p>
+    </div>
+    <a href="/Admin/AddExpense" class="btn-gold">
+        <i class="fa-solid fa-circle-plus"></i> Log Expense
+    </a>
+</div>
+
+@if (Model.Any())
+{
+    <div class="stats-row">
+        <div class="stat-mini">
+            <span class="stat-mini-label">Total Expenses</span>
+            <span class="stat-mini-value">PKR @Model.Sum(e => e.Amount).ToString("N0")</span>
+        </div>
+        <div class="stat-mini">
+            <span class="stat-mini-label">This Month</span>
+            <span class="stat-mini-value">PKR @Model.Where(e => e.ExpenseDate.Month == DateTime.Now.Month && e.ExpenseDate.Year == DateTime.Now.Year).Sum(e => e.Amount).ToString("N0")</span>
+        </div>
+        <div class="stat-mini">
+            <span class="stat-mini-label">Total Records</span>
+            <span class="stat-mini-value">@Model.Count()</span>
+        </div>
+    </div>
+}
+
+<div class="data-card">
+    @if (!Model.Any())
+    {
+        <div class="empty-state">
+            <i class="fa-solid fa-receipt"></i>
+            <p>No expenses logged yet. <a href="/Admin/AddExpense">Log your first expense</a></p>
+        </div>
+    }
+    else
+    {
+        <div class="table-responsive">
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Title</th>
+                        <th>Category</th>
+                        <th>Amount</th>
+                        <th>Date</th>
+                        <th>Payment</th>
+                        <th>Description</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var e in Model)
+                    {
+                        <tr>
+                            <td>@e.Id</td>
+                            <td><strong>@e.Title</strong></td>
+                            <td><span class="badge badge-info">@e.Category</span></td>
+                            <td class="amount-cell">PKR @e.Amount.ToString("N0")</td>
+                            <td>@e.ExpenseDate.ToString("dd MMM yyyy")</td>
+                            <td>@e.PaymentMethod</td>
+                            <td class="desc-cell">@(e.Description.Length > 40 ? e.Description.Substring(0, 40) + "..." : e.Description)</td>
+                            <td class="actions-cell">
+                                <a href="/Admin/EditExpense/@e.Id" class="btn-icon btn-edit" title="Edit">
+                                    <i class="fa-solid fa-pen-to-square"></i>
+                                </a>
+                                <form method="post" action="/Admin/DeleteExpense/@e.Id" style="display:inline"
+                                      onsubmit="return confirm('Delete this expense record?')">
+                                    @Html.AntiForgeryToken()
+                                    <button type="submit" class="btn-icon btn-delete" title="Delete">
+                                        <i class="fa-solid fa-trash"></i>
+                                    </button>
+                                </form>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+</div>
